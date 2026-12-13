@@ -1,0 +1,1080 @@
+{
+  "reviewed_on": "2026-12-13",
+  "scope": "Static review. Default branch commits, file inventories and selected file contents. Tags are comparison points only. No execution or compatibility claim.",
+  "verification": "The size in bytes and Git blob SHA-1 of every fetched file were checked against the pinned tree. A tag delta lists selected paths with different or missing blobs at the comparison tag. Additional tag reads are listed separately.",
+  "repositories": [
+    {
+      "repository": "qwj/python-proxy",
+      "scope": "requested",
+      "branch": "master",
+      "commit": "c3a8446c415d53a7a8addfbc5ea37ea27de80504",
+      "commit_date_utc": "2024-11-16T11:48:36Z",
+      "url": "https://github.com/qwj/python-proxy/tree/c3a8446c415d53a7a8addfbc5ea37ea27de80504",
+      "recursive_tree_entries": 22,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1071,
+          "blob": "2b040e0e0734a002e06033beac5eda3b14e3b1e0"
+        },
+        {
+          "path": "README.rst",
+          "bytes": 30636,
+          "blob": "5b6a45534212be19fe6839d0e4a56ffa50b2f50e"
+        },
+        {
+          "path": "pproxy/__doc__.py",
+          "bytes": 693,
+          "blob": "075c5b02203f94f96c723a287992adeb558af12a"
+        },
+        {
+          "path": "pproxy/__main__.py",
+          "bytes": 67,
+          "blob": "58c7dc619cf254befc808928c96abbaecd52eeda"
+        },
+        {
+          "path": "pproxy/admin.py",
+          "bytes": 1165,
+          "blob": "6428df8106fe246dd504f137436850719e9fbb43"
+        },
+        {
+          "path": "pproxy/proto.py",
+          "bytes": 31773,
+          "blob": "9d58bb9dbf5d91893add03dc8be438a5d5898376"
+        },
+        {
+          "path": "pproxy/server.py",
+          "bytes": 50519,
+          "blob": "f7c82be79eaa53edd6ef5333dacab6b80bb7a482"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 1892,
+          "blob": "8043935350309b85ec8bf253e49b6c69c2338f63"
+        },
+        {
+          "path": "tests/api_client.py",
+          "bytes": 569,
+          "blob": "938aa2e2e808c3eb6cd9ba778c5af107cdc4db90"
+        },
+        {
+          "path": "tests/api_server.py",
+          "bytes": 481,
+          "blob": "23a7cd0d74b34aba7564cde6ae09844a8ccfd13c"
+        }
+      ],
+      "comparison": {
+        "tag": "2.7.9",
+        "commit": "09d4752f17ed6787e1a073c93980eec019887ee3",
+        "url": "https://github.com/qwj/python-proxy/tree/09d4752f17ed6787e1a073c93980eec019887ee3",
+        "changed_or_absent": [
+          "pproxy/admin.py",
+          "pproxy/proto.py",
+          "pproxy/server.py"
+        ],
+        "tag_files_read": [
+          {
+            "path": "pproxy/proto.py",
+            "bytes": 30348,
+            "blob": "8e0472c214cf1454d3e49e9b9e763918cc3dd9b6"
+          },
+          {
+            "path": "pproxy/server.py",
+            "bytes": 50224,
+            "blob": "dc3e4e53742f20f729697bd35ef9dfbc6a8d6378"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "SSLRI/tunnelctl",
+      "scope": "requested",
+      "branch": "main",
+      "commit": "fbb6b4e8c6ceddb64b0ea02dd91c029d3dcd0fbd",
+      "commit_date_utc": "2026-08-21T01:45:37Z",
+      "url": "https://github.com/SSLRI/tunnelctl/tree/fbb6b4e8c6ceddb64b0ea02dd91c029d3dcd0fbd",
+      "recursive_tree_entries": 19,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1062,
+          "blob": "1f1c755a5a1f581571c9ff423754112720412a44"
+        },
+        {
+          "path": "README.md",
+          "bytes": 6678,
+          "blob": "4f2f0d8d3835d438f2ec496a98c41af8c4261e81"
+        },
+        {
+          "path": "bin/tunnelctl",
+          "bytes": 9149,
+          "blob": "1902a917a6f09f4735ff04c0b85adc60fac88029"
+        },
+        {
+          "path": "install.sh",
+          "bytes": 8064,
+          "blob": "e1a736216bc7a1d6d50f481ea69191046b8e1dfb"
+        },
+        {
+          "path": "lib/backup.sh",
+          "bytes": 3632,
+          "blob": "9fcaffed53d3ce48fca09dd71fa3177e5d28adfd"
+        },
+        {
+          "path": "lib/common.sh",
+          "bytes": 8690,
+          "blob": "2f28d2e3164fb4f721001811b0cda223c0cee675"
+        },
+        {
+          "path": "lib/monitor.sh",
+          "bytes": 7409,
+          "blob": "7237b5cfd6485b5f9e4d5935bc9a640ba5a653cc"
+        },
+        {
+          "path": "lib/security.sh",
+          "bytes": 7543,
+          "blob": "8829e2620856da05faea074a24c238675e647654"
+        },
+        {
+          "path": "lib/services.sh",
+          "bytes": 12954,
+          "blob": "a831e79eeb14cb1e74bd2582dd821b8b6b66c2d3"
+        },
+        {
+          "path": "libexec/watchdog.sh",
+          "bytes": 311,
+          "blob": "0e1218aee0d6a07d58e22d7b112a0fdd95eab0d7"
+        },
+        {
+          "path": "libexec/ws-proxy.py",
+          "bytes": 4301,
+          "blob": "6d4e7e6960064780383e89d275b55611bb4defbc"
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "repository": "chrisdeutsch/pyautossh",
+      "scope": "requested",
+      "branch": "master",
+      "commit": "3dd7bd32c84d92e0574b6b50eacf6d5f6a051d86",
+      "commit_date_utc": "2025-05-24T13:47:56Z",
+      "url": "https://github.com/chrisdeutsch/pyautossh/tree/3dd7bd32c84d92e0574b6b50eacf6d5f6a051d86",
+      "recursive_tree_entries": 18,
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/workflows/ci.yaml",
+          "bytes": 959,
+          "blob": "144e590eb27cebeb196aa3687552f8d069295a41"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1076,
+          "blob": "95370461088cec988eeb4bdf66b1053fb32171fb"
+        },
+        {
+          "path": "README.md",
+          "bytes": 2632,
+          "blob": "84c4f4959cb9012aec5533e39bf9a6a70f09112e"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 611,
+          "blob": "e64cfe7ae53d348de06b9e993f073beb2607591e"
+        },
+        {
+          "path": "src/pyautossh/cli.py",
+          "bytes": 2587,
+          "blob": "a89341a48a57c3244be7f51feba2e6260e128e6b"
+        },
+        {
+          "path": "src/pyautossh/pyautossh.py",
+          "bytes": 2888,
+          "blob": "a67b30e12e1a70407e7f3c6fbce8d01a7b771c6c"
+        },
+        {
+          "path": "tests/test_pyautossh.py",
+          "bytes": 38,
+          "blob": "3cc83197497844ea9127f8031e9179f5cc795462"
+        }
+      ],
+      "comparison": {
+        "tag": "v0.3.1",
+        "commit": "db83dabb92b24ff8bb1f3e7696ba31694c41f15c",
+        "url": "https://github.com/chrisdeutsch/pyautossh/tree/db83dabb92b24ff8bb1f3e7696ba31694c41f15c",
+        "changed_or_absent": [
+          ".github/workflows/ci.yaml",
+          "pyproject.toml",
+          "src/pyautossh/cli.py",
+          "src/pyautossh/pyautossh.py",
+          "tests/test_pyautossh.py"
+        ],
+        "tag_files_read": [
+          {
+            "path": ".github/workflows/ci.yaml",
+            "bytes": 389,
+            "blob": "d8a51fa0e4fff225e4070bd6c97053df122fdbd4"
+          },
+          {
+            "path": "pyautossh.py",
+            "bytes": 5582,
+            "blob": "2855d54a776e91d6daac31f47276002443864356"
+          },
+          {
+            "path": "pyproject.toml",
+            "bytes": 538,
+            "blob": "aa6e822be2bd6307a29d32885b21585ca3c1b949"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "goodboys-ai/tunneld",
+      "scope": "requested",
+      "branch": "main",
+      "commit": "567803eb6581d03964899b2b84198f142bafb838",
+      "commit_date_utc": "2026-11-02T17:45:01Z",
+      "url": "https://github.com/goodboys-ai/tunneld/tree/567803eb6581d03964899b2b84198f142bafb838",
+      "recursive_tree_entries": 35,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1068,
+          "blob": "c93cdf1968421977ed7e428463cff210fa2aff1b"
+        },
+        {
+          "path": "README.md",
+          "bytes": 10237,
+          "blob": "b8d6a95d35e1c7989643f01591ebc7c46fd706a5"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 2192,
+          "blob": "7de7b01468a4f5e1e5b329ed7aef73af3a68e04e"
+        },
+        {
+          "path": "src/tunneld/command.py",
+          "bytes": 4201,
+          "blob": "33979281f6f057624e46cc39bd1b6a94aa2e5a11"
+        },
+        {
+          "path": "src/tunneld/config.py",
+          "bytes": 13433,
+          "blob": "a64abda954bc9c9b673a003367c78625cade5f36"
+        },
+        {
+          "path": "src/tunneld/daemon.py",
+          "bytes": 12691,
+          "blob": "916fc58373eb70a358127fe1a9620da38f3e461a"
+        },
+        {
+          "path": "src/tunneld/daemonize.py",
+          "bytes": 1810,
+          "blob": "6e65cc7a3c83898b1e2d6996b8e8843cb7609d9c"
+        },
+        {
+          "path": "src/tunneld/ipc.py",
+          "bytes": 4278,
+          "blob": "359a2d01a2c8ac708959b9e7754d300c37c8a2c5"
+        },
+        {
+          "path": "src/tunneld/state.py",
+          "bytes": 1510,
+          "blob": "e0df6a1a35bbaeba28d40548a88381c5a8924ace"
+        },
+        {
+          "path": "src/tunneld/supervisor.py",
+          "bytes": 10109,
+          "blob": "56befc36c142167a0a5fcf8d4ea894a42e215b24"
+        },
+        {
+          "path": "tests/test_supervisor.py",
+          "bytes": 10054,
+          "blob": "1ec73d2652a5a4c11685ee6fd7984b1d53c77208"
+        },
+        {
+          "path": "uv.lock",
+          "bytes": 194163,
+          "blob": "50d1f03eda21600be63abdd4100506d2a405df67"
+        }
+      ],
+      "comparison": {
+        "tag": "v0.3.2",
+        "commit": "567803eb6581d03964899b2b84198f142bafb838",
+        "url": "https://github.com/goodboys-ai/tunneld/tree/567803eb6581d03964899b2b84198f142bafb838",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "yibaiba/hideck",
+      "scope": "requested",
+      "branch": "main",
+      "commit": "d10d7769a7dc9f7370fdb29c9f48b204f83930a0",
+      "commit_date_utc": "2026-12-07T12:04:05Z",
+      "url": "https://github.com/yibaiba/hideck/tree/d10d7769a7dc9f7370fdb29c9f48b204f83930a0",
+      "recursive_tree_entries": 3345,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 4709,
+          "blob": "9526d79dd32c3fb5cfdb1be037e32fd0eaf80286"
+        },
+        {
+          "path": "README.md",
+          "bytes": 10947,
+          "blob": "46a687863a3d0e7d91e63930672be917edd10c5b"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 4188,
+          "blob": "f15f24fcb283b046f78bbf75f9302b053f274e65"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 6268,
+          "blob": "44299371e068e463a041e76b8cab9228a17da964"
+        },
+        {
+          "path": "internal/apduarbiter/arbiter.go",
+          "bytes": 22683,
+          "blob": "5ef558aaf85192522830e8cf76915357a6073e73"
+        },
+        {
+          "path": "internal/api/dashboard_usecase.go",
+          "bytes": 7673,
+          "blob": "cfe532d043b793f2f957c8ce951c202ab1104f0f"
+        },
+        {
+          "path": "internal/api/network_usecase.go",
+          "bytes": 10112,
+          "blob": "430f8fb0c7db3a9b9c32fbfdacd52d8142d4dbf4"
+        },
+        {
+          "path": "internal/backend/signal_display.go",
+          "bytes": 867,
+          "blob": "4bc1cbfb7aa0fa8235d3949ca23794555c0f822c"
+        },
+        {
+          "path": "internal/device/health_watchdog.go",
+          "bytes": 5417,
+          "blob": "46bb56986b96b67e8167c7feb828f7d71d9b5e93"
+        },
+        {
+          "path": "internal/device/pool_esim_switch.go",
+          "bytes": 50259,
+          "blob": "fffa25af4e5a3b43c843d37eb5c781481f71c345"
+        },
+        {
+          "path": "internal/device/pool_health_ip.go",
+          "bytes": 19844,
+          "blob": "033c4d3e38bfa028c44174a5b925296bdbe2b087"
+        },
+        {
+          "path": "internal/proxy/server/http_proxy.go",
+          "bytes": 5080,
+          "blob": "b6a6f640c6894b1c914e01a80a7653fc1803b803"
+        },
+        {
+          "path": "internal/proxy/server/manager.go",
+          "bytes": 8654,
+          "blob": "926e55c2c6d88c02699a145f34193405293eb72b"
+        },
+        {
+          "path": "internal/proxy/server/server.go",
+          "bytes": 6384,
+          "blob": "d75c991979bbcba60c337db236fa673eef512e0e"
+        },
+        {
+          "path": "internal/proxy/traffic/sampler.go",
+          "bytes": 8322,
+          "blob": "bd9703a6d523d43b09a5055ee8b565b32d91bcfe"
+        },
+        {
+          "path": "web/package.json",
+          "bytes": 1518,
+          "blob": "f5c50d7a3761c2e75f92303c83d62fbcadf75d2b"
+        },
+        {
+          "path": "web/src/views/Dashboard.vue",
+          "bytes": 13861,
+          "blob": "22dd3c5163320426ef5040d2cce05e568eef73df"
+        }
+      ],
+      "comparison": {
+        "tag": "v2.1.46",
+        "commit": "c46616c691d9c46a0aa32bba86eab6f8735b0d8b",
+        "url": "https://github.com/yibaiba/hideck/tree/c46616c691d9c46a0aa32bba86eab6f8735b0d8b",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "MengMengCode/VoCat",
+      "scope": "requested",
+      "branch": "master",
+      "commit": "a5d61ce24c6c48404881c4b6f6dc392c28fb64ac",
+      "commit_date_utc": "2026-12-10T06:27:14Z",
+      "url": "https://github.com/MengMengCode/VoCat/tree/a5d61ce24c6c48404881c4b6f6dc392c28fb64ac",
+      "recursive_tree_entries": 1081,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 9508,
+          "blob": "53fa7efb4aa41fc2891e3b563ac6d28b63890db5"
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 429,
+          "blob": "c4a5614487fe794cab54ebc99ef880199f801f27"
+        },
+        {
+          "path": "README.md",
+          "bytes": 34051,
+          "blob": "9888603d1ee44c7e5f74142e6e5621e8f8ae5bab"
+        },
+        {
+          "path": "cmd/vocat/instance_lock_linux.go",
+          "bytes": 1551,
+          "blob": "56a6bc417e21029ee7e0e600c9f86f74f8331712"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 1334,
+          "blob": "b3b59f7ac3989036276841409788f08f545157c0"
+        },
+        {
+          "path": "internal/device/at_parse.go",
+          "bytes": 1503,
+          "blob": "80c6adc8b39a0dc63f63b9a1ac7931fbf308d566"
+        },
+        {
+          "path": "internal/device/data.go",
+          "bytes": 45760,
+          "blob": "8bccc6b13c277778b870ca97aafaea4fdd8485bf"
+        },
+        {
+          "path": "internal/device/data_transition_linux.go",
+          "bytes": 2219,
+          "blob": "5bf0757d5c0e07b857afd82313b5785cb59053e9"
+        },
+        {
+          "path": "internal/device/esim_lpa.go",
+          "bytes": 21909,
+          "blob": "ebc2a2ca35a153ecb299714799b9e520025cf22f"
+        },
+        {
+          "path": "internal/device/manager.go",
+          "bytes": 42744,
+          "blob": "418d74ebbd738af0b305624bec8a88886a943e8f"
+        },
+        {
+          "path": "internal/exportproxy/bind_linux.go",
+          "bytes": 2723,
+          "blob": "2408e6fb248d24a125db0c0555e7337b46a6ab10"
+        },
+        {
+          "path": "internal/exportproxy/manager.go",
+          "bytes": 13921,
+          "blob": "bd99b55842ee8c19744c91c3a3edfb01150fcbab"
+        },
+        {
+          "path": "internal/exportproxy/proxy_http.go",
+          "bytes": 2161,
+          "blob": "a218418719472c26258595fb8cba714ebf0efdf8"
+        },
+        {
+          "path": "internal/exportproxy/proxy_shared.go",
+          "bytes": 1399,
+          "blob": "977a7364bcc910cfd116c565c3a9e29c42569ce7"
+        },
+        {
+          "path": "internal/exportproxy/proxy_socks.go",
+          "bytes": 3804,
+          "blob": "d2aeed031a705cd712355891b697dcf7a70d9c01"
+        },
+        {
+          "path": "internal/server/health_endpoints.go",
+          "bytes": 1891,
+          "blob": "f357b53cd16ff7d25947ac6218d60c9af5c8776e"
+        },
+        {
+          "path": "web/package.json",
+          "bytes": 1317,
+          "blob": "dc8e6e78f4a04da4b36fd85de2a82f643097f8f3"
+        },
+        {
+          "path": "web/src/pages/DashboardPage.tsx",
+          "bytes": 4690,
+          "blob": "0a47a46167cd1007d85fbddcc2897307564871ba"
+        }
+      ],
+      "comparison": {
+        "tag": "v0.4.8",
+        "commit": "54302ce166701c46d1b67797aa84842ed450c85c",
+        "url": "https://github.com/MengMengCode/VoCat/tree/54302ce166701c46d1b67797aa84842ed450c85c",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "Cat0513/euiccbridge",
+      "scope": "requested",
+      "branch": "main",
+      "commit": "0abd4470f432b8e2426171935c4aae868bb9a3b2",
+      "commit_date_utc": "2026-07-18T11:04:00Z",
+      "url": "https://github.com/Cat0513/euiccbridge/tree/0abd4470f432b8e2426171935c4aae868bb9a3b2",
+      "recursive_tree_entries": 72,
+      "truncated": false,
+      "files": [
+        {
+          "path": "Dockerfile",
+          "bytes": 2014,
+          "blob": "1f625aceb9e4cd05a005ed13b0d17365dbb1d3ad"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1060,
+          "blob": "1ead52fbc119bc065c441a06fa954016f8c96204"
+        },
+        {
+          "path": "README.md",
+          "bytes": 20424,
+          "blob": "c24b2f876326997f4f9197abc9026c2eafdde8f4"
+        },
+        {
+          "path": "euiccbridge/core/config.py",
+          "bytes": 4808,
+          "blob": "dac82e5212b4c61d58ca7fe04a618c6b0e4d6afb"
+        },
+        {
+          "path": "euiccbridge/core/data.py",
+          "bytes": 3663,
+          "blob": "1ce9c7890a33d6c7eb00947dcff69c8b5e207c81"
+        },
+        {
+          "path": "euiccbridge/core/device_lock.py",
+          "bytes": 3303,
+          "blob": "8f0808f66f1b7c5ae1dcdcb90190b808ff991623"
+        },
+        {
+          "path": "euiccbridge/core/device_topology.py",
+          "bytes": 3518,
+          "blob": "c3cb44b52d5e7b7603b6856b6a484409ae4bb762"
+        },
+        {
+          "path": "euiccbridge/core/doctor.py",
+          "bytes": 9490,
+          "blob": "057d35d81521e196b7effd89d4b5dcb5ff412c8f"
+        },
+        {
+          "path": "euiccbridge/core/esim.py",
+          "bytes": 13086,
+          "blob": "3cca4ccd37f12cee3d95197215dfa1415e93ef99"
+        },
+        {
+          "path": "euiccbridge/core/qmi.py",
+          "bytes": 4271,
+          "blob": "e10c4135f81f4dcfbdc1f9d1047e2164f6039024"
+        },
+        {
+          "path": "euiccbridge/core/runner.py",
+          "bytes": 2586,
+          "blob": "c8fc9756433ccbbe2cb417d25912dd5524a45ad7"
+        },
+        {
+          "path": "euiccbridge/core/security.py",
+          "bytes": 1738,
+          "blob": "f9ad8f96aba0b9b89aa3ff159bf22fb32d45a4cd"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 356,
+          "blob": "85a25a09c00cd6d6b3a366203994c0a3d77bae63"
+        },
+        {
+          "path": "tests/test_esim_switch.py",
+          "bytes": 5359,
+          "blob": "28e03a5b29886e4d01e24f41de4029bbee0a73f5"
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "repository": "damonto/sigmo",
+      "scope": "requested",
+      "branch": "main",
+      "commit": "21991b94dfcfdc56de55265c3c7135fe28f7d06f",
+      "commit_date_utc": "2026-12-11T01:54:05Z",
+      "url": "https://github.com/damonto/sigmo/tree/21991b94dfcfdc56de55265c3c7135fe28f7d06f",
+      "recursive_tree_entries": 2684,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1067,
+          "blob": "9b1328b954520ba416646d726fe026ea00358e9a"
+        },
+        {
+          "path": "README.md",
+          "bytes": 11062,
+          "blob": "96874976fa06059b0a37de9e19635c2c1f5f3fa7"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 1361,
+          "blob": "b8a51f2e090b5967279ee668d36573d53f8a4f41"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 2745,
+          "blob": "50a09f91e9704230d3856d7314de5e8c9ef33377"
+        },
+        {
+          "path": "internal/app/connectivity/internet.go",
+          "bytes": 1086,
+          "blob": "998e05ad1dcec2920fde85b62cb240d3a52354dd"
+        },
+        {
+          "path": "internal/app/esim/device.go",
+          "bytes": 953,
+          "blob": "3b8cd633abd665a564ed4bd3498ebd4b1d551eba"
+        },
+        {
+          "path": "internal/app/esim/enable_recovery_test.go",
+          "bytes": 9076,
+          "blob": "491c7536f9fcf837165c9c7bb02f2488eb420d79"
+        },
+        {
+          "path": "internal/app/esim/lifecycle.go",
+          "bytes": 12382,
+          "blob": "76c2500a17b54b31aadf52fe6f3cb43b6a505425"
+        },
+        {
+          "path": "internal/app/esim/operations.go",
+          "bytes": 3193,
+          "blob": "eb0fb3cda3e269b0e243124837508de5968c9dec"
+        },
+        {
+          "path": "internal/app/esim/profile_action.go",
+          "bytes": 5423,
+          "blob": "b59b87e36998fa721cc2f712bf06a2f71816fe4e"
+        },
+        {
+          "path": "internal/app/esim/service.go",
+          "bytes": 2214,
+          "blob": "5c11b78933f3abb01110304f5bc55361fc526769"
+        },
+        {
+          "path": "internal/app/euicc/operations.go",
+          "bytes": 246,
+          "blob": "1e8b67d76e616e8572b347d0355914a4affc7fca"
+        },
+        {
+          "path": "internal/pkg/internet/proxy.go",
+          "bytes": 10739,
+          "blob": "d39ff49ad9f3c4517204aba209ad0833615fe1a9"
+        },
+        {
+          "path": "internal/pkg/internet/proxy_http.go",
+          "bytes": 5836,
+          "blob": "5e170680a502d4f4d2c0b8bfa031dc0a2ac1e9c6"
+        },
+        {
+          "path": "internal/pkg/internet/proxy_socks5.go",
+          "bytes": 9542,
+          "blob": "43c3c748c3b28d84723bea5cceb8b3f28325a2fd"
+        }
+      ],
+      "comparison": {
+        "tag": "v5.0.2",
+        "commit": "21991b94dfcfdc56de55265c3c7135fe28f7d06f",
+        "url": "https://github.com/damonto/sigmo/tree/21991b94dfcfdc56de55265c3c7135fe28f7d06f",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "ronf/asyncssh",
+      "scope": "additional",
+      "branch": "develop",
+      "commit": "be3d3c20146c87259486600b6d0905ed6b4c2336",
+      "commit_date_utc": "2026-12-12T20:53:23Z",
+      "url": "https://github.com/ronf/asyncssh/tree/be3d3c20146c87259486600b6d0905ed6b4c2336",
+      "recursive_tree_entries": 186,
+      "truncated": false,
+      "files": [
+        {
+          "path": "COPYRIGHT",
+          "bytes": 611,
+          "blob": "521b5733035b9c9d09673baafc4ee55035d91703"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 14197,
+          "blob": "e48e0963459bf4c4e175956b657a8f4a91967880"
+        },
+        {
+          "path": "asyncssh/connection.py",
+          "bytes": 481401,
+          "blob": "8539e58bd21db2678b8661c862902192f82da9e2"
+        },
+        {
+          "path": "asyncssh/version.py",
+          "bytes": 899,
+          "blob": "2a4464b61fea0260604bd14a9040d7e058cce16b"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 2120,
+          "blob": "c463f3839f233fbb09c46d17708b47ae99389adb"
+        }
+      ],
+      "comparison": {
+        "tag": "v2.24.2",
+        "commit": "f5aa2026590fdd0b18303bd4373028119dc477bd",
+        "url": "https://github.com/ronf/asyncssh/tree/f5aa2026590fdd0b18303bd4373028119dc477bd",
+        "changed_or_absent": [
+          "asyncssh/connection.py",
+          "pyproject.toml"
+        ],
+        "tag_files_read": [
+          {
+            "path": "asyncssh/connection.py",
+            "bytes": 427180,
+            "blob": "bd92607602880c51635c9b0c6bad63df2b431de7"
+          },
+          {
+            "path": "pyproject.toml",
+            "bytes": 2109,
+            "blob": "678a2e70e48752475a97b3b3f0b4e1e910e22762"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "python-hyper/h11",
+      "scope": "additional",
+      "branch": "master",
+      "commit": "62c5068c971579d61fa1b55373390e12f25fd856",
+      "commit_date_utc": "2025-04-24T23:29:20Z",
+      "url": "https://github.com/python-hyper/h11/tree/62c5068c971579d61fa1b55373390e12f25fd856",
+      "recursive_tree_entries": 84,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1124,
+          "blob": "8f080eae848f759c9173bfc0c79506357ebe5090"
+        },
+        {
+          "path": "h11/_connection.py",
+          "bytes": 26863,
+          "blob": "e37d82a82a882c072cb938a90eb4486b51cdad99"
+        },
+        {
+          "path": "h11/_readers.py",
+          "bytes": 8590,
+          "blob": "576804cc282032526e0a932c9853d586a094bad0"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1133,
+          "blob": "64a6883338e47ed44bae176c52e575c4071a9a6b"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 1277,
+          "blob": "73713e2396e749445fe4604423eb5c5ab3c3f3ac"
+        }
+      ],
+      "comparison": {
+        "tag": "v0.16.0",
+        "commit": "1c5b07581f058886c8bdd87adababd7d959dc7ca",
+        "url": "https://github.com/python-hyper/h11/tree/1c5b07581f058886c8bdd87adababd7d959dc7ca",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "python-websockets/websockets",
+      "scope": "additional",
+      "branch": "main",
+      "commit": "52b100c233e58fd063a744d3eb0ad642ed2c10cc",
+      "commit_date_utc": "2026-12-08T15:58:58Z",
+      "url": "https://github.com/python-websockets/websockets/tree/52b100c233e58fd063a744d3eb0ad642ed2c10cc",
+      "recursive_tree_entries": 424,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1514,
+          "blob": "5d61ece22a75a759aed8e52af280eca28d35d6bf"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 2658,
+          "blob": "6a994c583150c15cfdb2da501ef920ce857fd525"
+        },
+        {
+          "path": "src/websockets/asyncio/client.py",
+          "bytes": 30666,
+          "blob": "ead92b28c87d1f27db5e97ee1161d5c63aaa589c"
+        },
+        {
+          "path": "src/websockets/asyncio/connection.py",
+          "bytes": 49819,
+          "blob": "7a0765f12381896315d7f9356184eebd6f7abaf2"
+        },
+        {
+          "path": "src/websockets/frames.py",
+          "bytes": 17486,
+          "blob": "5ea89c28480ee0984c7928d01ef3a1583ec7b102"
+        }
+      ],
+      "comparison": {
+        "tag": "17.4",
+        "commit": "625a59ed613ac60e60d577dd64b8641d59ecb2b1",
+        "url": "https://github.com/python-websockets/websockets/tree/625a59ed613ac60e60d577dd64b8641d59ecb2b1",
+        "changed_or_absent": [
+          "pyproject.toml"
+        ],
+        "tag_files_read": [
+          {
+            "path": "pyproject.toml",
+            "bytes": 2684,
+            "blob": "03a3fb622bc747e00bc2eb0ed0c805895dad06ce"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "estkme-group/lpac",
+      "scope": "additional",
+      "branch": "main",
+      "commit": "2b8cfbcd2cd1c42e6ca05997706bd7eabbebaf4d",
+      "commit_date_utc": "2026-11-26T17:41:54Z",
+      "url": "https://github.com/estkme-group/lpac/tree/2b8cfbcd2cd1c42e6ca05997706bd7eabbebaf4d",
+      "recursive_tree_entries": 206,
+      "truncated": false,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1869,
+          "blob": "f75ec865cf7968af229d6c1850a00ae300e2e304"
+        },
+        {
+          "path": "REUSE.toml",
+          "bytes": 1234,
+          "blob": "9004e705d89f104d52b05d5a3b7c7bcd00b6b330"
+        },
+        {
+          "path": "docs/USAGE.md",
+          "bytes": 11613,
+          "blob": "fdcc04e1a191aefb81ae23442929ac9c3d70965f"
+        },
+        {
+          "path": "src/applet/profile/enable.c",
+          "bytes": 1369,
+          "blob": "9951ba333b2531398784cd233fde61ee5dc2101c"
+        },
+        {
+          "path": "src/applet/profile/list.c",
+          "bytes": 1752,
+          "blob": "e89a172c6f90ef7210a0db363a36b7831a534e64"
+        }
+      ],
+      "comparison": {
+        "tag": "v2.3.0",
+        "commit": "c2fcf5e4b21c712d54e35a11da2ad9ad134fb821",
+        "url": "https://github.com/estkme-group/lpac/tree/c2fcf5e4b21c712d54e35a11da2ad9ad134fb821",
+        "changed_or_absent": [
+          "README.md",
+          "REUSE.toml",
+          "docs/USAGE.md",
+          "src/applet/profile/enable.c",
+          "src/applet/profile/list.c"
+        ],
+        "tag_files_read": [
+          {
+            "path": "README.md",
+            "bytes": 1760,
+            "blob": "da37cd4ed6666a41113c26f034360ad862c7de9c"
+          },
+          {
+            "path": "REUSE.toml",
+            "bytes": 1273,
+            "blob": "db74a67efac5e629aeddd5acbc5d0b6042b9b5fa"
+          },
+          {
+            "path": "docs/USAGE.md",
+            "bytes": 11021,
+            "blob": "ce50f384012f4de6e84340a85762a851fdd9796d"
+          },
+          {
+            "path": "src/applet/profile/enable.c",
+            "bytes": 1388,
+            "blob": "7d0e107f6aedade4095acab6b79f0b7da214405d"
+          },
+          {
+            "path": "src/applet/profile/list.c",
+            "bytes": 1697,
+            "blob": "b01a7e894cfba3fc6096a0fcd852a8944d3f5be8"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Shopify/toxiproxy",
+      "scope": "additional",
+      "branch": "main",
+      "commit": "49299d8838525126e09c85ebe0ba89940a3261e5",
+      "commit_date_utc": "2026-10-14T19:10:11Z",
+      "url": "https://github.com/Shopify/toxiproxy/tree/49299d8838525126e09c85ebe0ba89940a3261e5",
+      "recursive_tree_entries": 108,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "blob": "04d0a14b1676d99769047b72b2cf46539b80661f"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 1028,
+          "blob": "0211f076e381bddc639fb6427ea2ff81b67caf04"
+        },
+        {
+          "path": "toxics/latency.go",
+          "bytes": 1148,
+          "blob": "e79955b3846a5ce7202b2b81978233bba5d04a08"
+        },
+        {
+          "path": "toxics/reset_peer.go",
+          "bytes": 807,
+          "blob": "6b19dde47bf592a6bb5e4dc1c4fdb27a0d4d61af"
+        },
+        {
+          "path": "toxics/timeout.go",
+          "bytes": 982,
+          "blob": "c31520f0a4f6afc05a2662fd2afa60cd30143af0"
+        }
+      ],
+      "comparison": {
+        "tag": "v2.13.0",
+        "commit": "ff428b0e2c46af894c55711c2a3e427fce6b1ef2",
+        "url": "https://github.com/Shopify/toxiproxy/tree/ff428b0e2c46af894c55711c2a3e427fce6b1ef2",
+        "changed_or_absent": [],
+        "tag_files_read": []
+      }
+    },
+    {
+      "repository": "aio-libs/aiohttp",
+      "scope": "additional",
+      "branch": "master",
+      "commit": "073db0e0ea96d61f2843a73e5cc763c432d8fbe5",
+      "commit_date_utc": "2026-12-12T15:59:47Z",
+      "url": "https://github.com/aio-libs/aiohttp/tree/073db0e0ea96d61f2843a73e5cc763c432d8fbe5",
+      "recursive_tree_entries": 576,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 11313,
+          "blob": "0b2f7b0655f41276d418ca8302dbaec8b7e7e829"
+        },
+        {
+          "path": "aiohttp/web_app.py",
+          "bytes": 14088,
+          "blob": "90d0aa90c68a8588cd4da8b16033afd239a49d90"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 6150,
+          "blob": "482648359df23337644deeee26e38204d1a9de5f"
+        }
+      ],
+      "comparison": {
+        "tag": "v3.14.5",
+        "commit": "f17c631bddcfd4ec712342db28f1d3381a3fec71",
+        "url": "https://github.com/aio-libs/aiohttp/tree/f17c631bddcfd4ec712342db28f1d3381a3fec71",
+        "changed_or_absent": [
+          "aiohttp/web_app.py",
+          "pyproject.toml"
+        ],
+        "tag_files_read": [
+          {
+            "path": "aiohttp/web_app.py",
+            "bytes": 19559,
+            "blob": "a17db85093f7cb01363601b629f5e8c752964818"
+          },
+          {
+            "path": "pyproject.toml",
+            "bytes": 6097,
+            "blob": "50cc3f2c4dbbc655971f47a9ac21f44a960e9b2a"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "giampaolo/psutil",
+      "scope": "additional",
+      "branch": "master",
+      "commit": "6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c",
+      "commit_date_utc": "2026-12-13T10:12:28Z",
+      "url": "https://github.com/giampaolo/psutil/tree/6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c",
+      "recursive_tree_entries": 451,
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1548,
+          "blob": "cff5eb74e1badd1c5237ed2654b349530179ad1d"
+        },
+        {
+          "path": "psutil/__init__.py",
+          "bytes": 104620,
+          "blob": "42745f2b7f1de6117479601c38a80c187d43a635"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 10607,
+          "blob": "41827368446a9eb53ffbfb44a1f8a9e6588f1b17"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 16574,
+          "blob": "7224b3f1d819e87f93d70dd6a8daa552c2865e61"
+        }
+      ],
+      "comparison": {
+        "tag": "v7.2.2",
+        "commit": "9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+        "url": "https://github.com/giampaolo/psutil/tree/9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+        "changed_or_absent": [
+          "psutil/__init__.py",
+          "pyproject.toml",
+          "setup.py"
+        ],
+        "tag_files_read": [
+          {
+            "path": "psutil/__init__.py",
+            "bytes": 89857,
+            "blob": "f10598e9bcca7b301782c519a7270ac3c56a8c71"
+          },
+          {
+            "path": "pyproject.toml",
+            "bytes": 10322,
+            "blob": "6d7f56b53cf8588a26ef927bbb5396bffa07661e"
+          }
+        ]
+      }
+    }
+  ]
+}
