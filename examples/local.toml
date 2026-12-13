@@ -1,0 +1,24 @@
+revision = 1
+
+[limits]
+clients = 128
+handshakes = 16
+attempts_per_minute = 120
+setup_timeout = 15
+idle_timeout = 300
+drain_timeout = 5
+udp_mappings = 256
+udp_idle = 60
+
+[[listeners]]
+name = "local-forward"
+mode = "tcp"
+bind = "127.0.0.1:18080"
+target = "127.0.0.1:18000"
+health_target = "127.0.0.1:18000"
+
+[[listeners]]
+name = "second-forward"
+mode = "tcp"
+bind = "127.0.0.1:18081"
+target = "127.0.0.1:18000"

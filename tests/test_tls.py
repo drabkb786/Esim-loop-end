@@ -1,0 +1,54 @@
+import asyncio
+import ssl
+
+from .support import echo, port
+from .test_core import tcp
+from .test_proxy import AuthLab
+from .tls_lab import certificates, server_context
+
+
+class TLS(AuthLab):
+    async def asyncSetUp(self):
+        await super().asyncSetUp()
+        certificates(self.root)
+
+    async def test_fixed_tls_versions(self):
+        for version in (ssl.TLSVersion.TLSv1_2, ssl.TLSVersion.TLSv1_3):
+            target = await self.serve(echo, ssl=server_context(self.root, version=version))
+            p = port()
+            config = tcp(p, target).replace('mode = "tcp"', 'mode = "tls"\nca = "ca.pem"')
+            engine = await self.run_engine("[limits]\ndrain_timeout=1\n" + config)
+            r, w = await self.connect(p)
+            w.write(b"encrypted")
+            self.assertEqual(await asyncio.wait_for(r.readexactly(9), 2), b"encrypted")
+            w.close()
+            await engine.stop()
+
+    async def test_trust_failure(self):
+        for label, ca in [("wrong", "ca"), ("expired", "ca"), ("server", "other")]:
+            upstream = await self.serve(echo, ssl=server_context(self.root, label))
+            p = port()
+            cfg = tcp(p, upstream).replace('mode = "tcp"', f'mode = "tls"\nca = "{ca}.pem"')
+            engine = await self.run_engine(cfg)
+            r, w = await self.connect(p)
+            self.assertEqual(await asyncio.wait_for(r.read(1), 2), b"")
+            self.assertEqual(engine.stats["tcp"].errors, 1)
+            await engine.stop()
+
+    async def test_connect_destination_tls_and_https_proxy(self):
+        origin = await self.serve(echo, ssl=server_context(self.root))
+        ctx = ssl.create_default_context(cafile=self.root / "ca.pem")
+        addr = f"127.0.0.1:{origin}"
+        for mode in ["http", "https"]:
+            p = port()
+            cfg = 'cert="server.pem"\nkey="server.key"' if mode == "https" else ""
+            engine = await self.run_engine(self.proxy(mode, p, cfg, [addr]))
+            r, w = await self.connect(p, ssl=ctx if mode == "https" else None)
+            w.write(f"CONNECT {addr} HTTP/1.1\r\nHost: {addr}\r\n".encode()
+                    + self.basic + b"\r\n\r\n")
+            self.assertIn(b" 200 ", await asyncio.wait_for(r.readuntil(b"\r\n\r\n"), 2))
+            await w.start_tls(ctx, server_hostname="127.0.0.1", ssl_handshake_timeout=2)
+            w.write(b"through")
+            self.assertEqual(await asyncio.wait_for(r.readexactly(7), 3), b"through")
+            w.close()
+            await engine.stop()

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.lock
+.venv/
+.env*
+build/
+dist/
+*.pem
+*.key
+*.p12
+*.log
+config.toml
+local/
+.coverage
+.pytest_cache/

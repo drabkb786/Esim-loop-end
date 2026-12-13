@@ -1,0 +1,13 @@
+# Third-party dependency register
+
+This checkout contains an independent engine and tests. It does not bundle the reference repositories, library source trees, SSH binaries, keys or certificates. Install dependencies separately. Preserve applicable notices and source obligations when preparing distributions that include them.
+
+| Dependency | Role | Upstream notices |
+|---|---|---|
+| h11 0.16.0 | HTTP/1.1 framing | [MIT · Nathaniel J. Smith and other contributors](https://github.com/python-hyper/h11/blob/v0.16.0/LICENSE.txt) |
+| AsyncSSH 2.24.2 | Optional SSH client | [Copyright and licensing terms · Ron Frederick and others](https://github.com/ronf/asyncssh/blob/v2.24.2/COPYRIGHT), [EPL-2.0](https://github.com/ronf/asyncssh/blob/v2.24.2/LICENSE) with secondary-license conditions |
+| websockets 17.4 | Optional WS and WSS | [BSD-3-Clause · Aymeric Augustin and contributors](https://github.com/python-websockets/websockets/blob/17.4/LICENSE) |
+| cryptography | AsyncSSH dependency, local certificate fixtures | [Project licenses](https://github.com/pyca/cryptography/blob/main/LICENSE) |
+| OpenSSH and curl | Independent test programs supplied by the OS | [OpenSSH notices](https://www.openssh.com/license.html), [curl license](https://curl.se/docs/copyright.html) |
+
+The [Phase 1 register](docs/DEPENDENCIES.md) distinguishes technical references from runtime dependencies. Before releasing a bundled build, generate the exact transitive inventory, include all applicable license texts and review the owner's choice of project license.

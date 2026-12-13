@@ -1,0 +1,21 @@
+revision = 1
+
+[[listeners]]
+name = "tls-edge"
+mode = "tls_gateway"
+bind = "127.0.0.1:18443"
+target = "127.0.0.1:2222"
+sources = ["127.0.0.1/32"]
+ca = "keys/client-ca.pem"
+cert = "keys/server.pem"
+key = "keys/server.key"
+
+[[listeners]]
+name = "wss-edge"
+mode = "wss_gateway"
+bind = "127.0.0.1:18444"
+target = "127.0.0.1:2222"
+sources = ["127.0.0.1/32"]
+ca = "keys/client-ca.pem"
+cert = "keys/server.pem"
+key = "keys/server.key"

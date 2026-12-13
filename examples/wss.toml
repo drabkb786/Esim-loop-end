@@ -1,0 +1,20 @@
+revision = 1
+
+[[routes]]
+name = "owned-edge"
+mode = "ssh_wss"
+server = "127.0.0.1:18444"
+alias = "lab-ssh"
+user = "forwarder"
+known_hosts = "keys/known_hosts"
+identity = "keys/client.key"
+ca = "keys/server-ca.pem"
+cert = "keys/client-tls.pem"
+key = "keys/client-tls.key"
+
+[[listeners]]
+name = "via-edge"
+mode = "tcp"
+bind = "127.0.0.1:18084"
+target = "127.0.0.1:18000"
+route = "owned-edge"

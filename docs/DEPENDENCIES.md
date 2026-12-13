@@ -2,7 +2,7 @@
 
 [Phase 1](PHASE-1.md) · [Architecture](ARCHITECTURE.md) · [Pinned files](research/sources.json)
 
-**Decision on 13 December 2026.** The repository contains original research and planning documents. No upstream implementation, assets, binaries, dependency lock or third-party runtime are included. This register tracks engineering choices. It does not grant redistribution rights or select a license on the owner's behalf.
+**Decision on 13 December 2026.** Phase 1 included original research and planning documents only. Phase 2 adds an original engine and separately installed packages in the [dependency register](../THIRD_PARTY_NOTICES.md). This register tracks engineering choices. It does not grant redistribution rights or select a license on the owner's behalf.
 
 ## Eight requested projects
 

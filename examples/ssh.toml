@@ -1,0 +1,19 @@
+revision = 1
+
+[[routes]]
+name = "owned-server"
+mode = "ssh"
+server = "127.0.0.1:2222"
+user = "forwarder"
+alias = "lab-ssh"
+identity = "keys/client.key"
+known_hosts = "keys/known_hosts"
+channels = 16
+
+[[listeners]]
+name = "through-ssh"
+mode = "tcp"
+bind = "127.0.0.1:18083"
+target = "127.0.0.1:18000"
+route = "owned-server"
+health_target = "127.0.0.1:18000"

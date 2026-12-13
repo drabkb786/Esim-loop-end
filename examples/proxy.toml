@@ -1,0 +1,19 @@
+revision = 1
+
+[[listeners]]
+name = "web"
+mode = "http"
+bind = "127.0.0.1:18082"
+user = "local"
+password_env = "ESIM_PROXY_PASSWORD"
+allow = ["127.0.0.1:18000"]
+health_target = "127.0.0.1:18000"
+
+[[listeners]]
+name = "socks"
+mode = "socks5"
+bind = "127.0.0.1:11080"
+user = "local"
+password_env = "ESIM_PROXY_PASSWORD"
+allow = ["127.0.0.1:18000"]
+udp = false

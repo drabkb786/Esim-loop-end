@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Source review](PHASE-1.md) · [Roadmap](ROADMAP.md) · [Verification](VERIFICATION.md)
 
-All components and defaults below are proposals. The initial target is a Python 3.11+ process on an authorized host. A separate, optional gateway on an operator-controlled VPS terminates wrapped SSH transports. Native SSH requires only an authorized SSH service. A VPS alone cannot manage a SIM inside a remote phone.
+This is the original design. The [setup guide](SETUP.md) describes implemented modes and actual defaults. The recovery state machine is planned for Phase 3. The initial target is a Python 3.11+ process on an authorized host. A separate, optional gateway on an operator-controlled VPS terminates wrapped SSH transports. Native SSH requires only an authorized SSH service. A VPS alone cannot manage a SIM inside a remote phone.
 
 ## Deployment boundaries
 

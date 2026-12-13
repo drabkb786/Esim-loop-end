@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esim-loop-end"
+version = "0.2.0a1"
+description = "Policy-controlled asyncio forwarding for authorized networks"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["h11==0.16.0"]
+
+[project.optional-dependencies]
+ssh = ["asyncssh==2.24.2"]
+ws = ["websockets==17.4"]
+all = ["asyncssh==2.24.2", "websockets==17.4"]
+
+[project.scripts]
+esim-loop-end = "esim_loop_end.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
