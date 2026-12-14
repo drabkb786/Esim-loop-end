@@ -1,6 +1,6 @@
-# Phase 2 setup and operation
+# Setup and operation
 
-[Overview](../README.md) · [Examples](../examples) · [Test record](PHASE-2.md)
+[Overview](../README.md) · [Examples](../examples) · [Core tests](PHASE-2.md) · [Automatic recovery](RECOVERY.md) · [Recovery trials](PHASE-3.md)
 
 The commands below assume an activated virtual environment in a checkout. Use a private, writable directory for your active configuration. Paths to credentials are relative to the TOML file. Keep local configurations and all private material out of Git.
 
@@ -22,8 +22,9 @@ esim-loop-end run examples/local.toml
 ~~~
 
 - `check` validates structure, addresses, credentials, enabled extras and policy without opening a listener or contacting an upstream. It cannot verify port availability, remote identities or reachability.
-- `probe` opens and closes the configured upstream connection. It uses the same target policy, TLS checks and SSH route as a real session. The time covers connection setup. The probe does not send an HTTP request or measure radio latency.
+- `probe` opens and closes the configured upstream connection. It uses the same target policy, TLS checks and SSH route as a real session. It checks the primary specified by the file. Timing includes the selected health check. The default is connection setup only. Radio latency requires independent measurement.
 - `run` starts every listener or rolls back the startup. On SIGTERM or Ctrl+C on Linux, the engine stops accepting work, gives active sessions time to finish and closes the rest. To change settings, stop, validate the replacement and start it. Keep the previous configuration for rollback.
+- `watch` runs the engine under a local process watchdog with bounded restarts. Use either this command or an external supervisor for the worker. See the [recovery guide](RECOVERY.md) for the distinction between listener startup and service readiness.
 
 ## Authenticated HTTP and SOCKS
 
@@ -57,7 +58,7 @@ Each `[[listeners]]` entry needs a unique `name`, a `mode` and a literal `bind` 
 | `tls_gateway` and `wss_gateway` | Fixed loopback `target`, `ca` for clients, server `cert` and `key` | `sources` is mandatory for remote binds |
 | `ws_gateway` | Fixed loopback `target` | Loopback only, `sources` |
 
-Use exact `host:port` strings. Domain names are ASCII or IDNA A-labels. Hostnames are resolved locally, including for SSH channels. The engine checks each answer before passing a numeric address to the transport. A private or loopback DNS result also needs a separate matching IP and port entry. Fixed-target configurations should use an explicit IP for private networks. Prohibited destinations include link-local, unspecified, multicast and this configuration's listener endpoints. Keep admin services and infrastructure endpoints outside the allowlist. A health target must already be authorized.
+Use exact `host:port` strings. Domain names are ASCII or IDNA A-labels. Hostnames are resolved locally, including for SSH channels. The engine checks each answer before passing a numeric address to the transport. A private or loopback DNS result also needs a separate matching IP and port entry. Fixed-target configurations should use an explicit IP for private networks. Prohibited destinations include link-local, unspecified, multicast and this configuration's listener endpoints. Keep admin services and infrastructure endpoints outside the allowlist. A health target must already be authorized. Fixed TCP and TLS listeners can enable `recover`, `health_check` and direct `backup_targets`. SSH-backed TCP, HTTP, HTTPS, SOCKS4 and SOCKS5 listeners use `backup_routes`. See [recovery options](RECOVERY.md) for conditions and defaults.
 
 ## SSH and gateway trust
 
@@ -65,7 +66,7 @@ Use exact `host:port` strings. Domain names are ASCII or IDNA A-labels. Hostname
 2. Place an unencrypted, dedicated SSH private key in a protected file accessible only to the process account. The current client has no passphrase prompt or agent integration. On POSIX, use mode `0600` or stricter for private keys.
 3. Obtain the SSH host public key independently from the server administrator. In a dedicated `known_hosts` file, use the configured alias as the first field, followed by the verified key type and public key. For the examples the alias is `lab-ssh`. Keep this file writable only by the operator. Do not trust an unverified first connection.
 4. Copy [ssh.toml](../examples/ssh.toml) into the private configuration directory. Set `server`, `user`, `identity`, `known_hosts`, `alias` and the authorized target. Targets behind a route are dialed by the SSH server, so loopback there refers to the server. Each route has a channel limit and one SSH identity. Use a distinct route for each trust boundary.
-5. Validate and run the client. The first request opens the SSH session. A failed route fails the request. A new request can open a new connection if the previous SSH session has closed. Phase 2 does not supervise a disconnected link in the background.
+5. Validate and run the client. By default the first request opens the SSH session. A failed route fails the request. With `recover = true`, a shared supervisor establishes the session and checks an approved destination before admitting new traffic.
 
 For wrapped SSH, use [gateway.toml](../examples/gateway.toml) on the controlled gateway and [wss.toml](../examples/wss.toml) on the client. The included addresses are for a local lab. Use your own certificate files and a dedicated client CA. The certificate SAN must match the exact gateway host or IP, and the client certificate must be valid for client authentication. The inner SSH host key is verified independently of this TLS link.
 

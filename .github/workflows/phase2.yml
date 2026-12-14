@@ -1,4 +1,4 @@
-name: Phase 2 integration
+name: Phase 3 recovery and protocol integration
 on:
   push:
     branches: [main]
@@ -38,4 +38,29 @@ jobs:
         run: |
           command -v sshd
           esim-loop-end check examples/local.toml
+          esim-loop-end check examples/recovery.toml
           python -m unittest discover -v
+
+  windows-lifecycle:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[all]"
+      - run: python -m pip check
+      - run: esim-loop-end check examples/recovery.toml
+      - name: Test listeners, lock, monitoring and cancellation
+        run: >-
+          python -m unittest -v
+          tests.test_core.Core.test_two_listeners_counters_and_rebind
+          tests.test_core.Core.test_duplicate_and_invalid_settings
+          tests.test_recovery.Timing
+          tests.test_recovery.RecoveryLab.test_stop_mid_check
+          tests.test_recovery.RecoveryLab.test_one_attempt_and_stop_during_backoff
+          tests.test_recovery.RecoveryLab.test_automatic_address_refresh
+          tests.test_recovery.RecoveryLab.test_healthy_port_with_silent_replies

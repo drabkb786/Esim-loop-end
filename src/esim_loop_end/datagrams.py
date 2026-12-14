@@ -57,6 +57,7 @@ class DatagramHub(asyncio.DatagramProtocol):
         self.flows = {}
         self.transport = None
         self.worker = None
+        self.generation = 0
 
     async def start(self):
         bind = self.listener.bind
@@ -64,6 +65,7 @@ class DatagramHub(asyncio.DatagramProtocol):
         self.transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
             lambda: self, local_addr=local, family=bind.family
         )
+        self.engine.udp_hubs.add(self)
         self.worker = asyncio.create_task(self.run())
         return self
 
@@ -108,6 +110,7 @@ class DatagramHub(asyncio.DatagramProtocol):
                 raise Denied
             if not self.controlled and not self.engine.admit(self.listener, addr):
                 return
+            generation = self.generation
             self.engine.udp_count += 1
             try:
                 dest = (await resolve(target, self.listener.allowed, self.engine.bound))[0]
@@ -118,6 +121,10 @@ class DatagramHub(asyncio.DatagramProtocol):
             except BaseException:
                 self.engine.udp_count -= 1
                 raise
+            if self.generation != generation:
+                mapping.close()
+                self.engine.udp_count -= 1
+                return
             self.flows[key] = mapping
             if self.controlled and not self.peer[1]:
                 self.peer = addr[:2]
@@ -125,7 +132,16 @@ class DatagramHub(asyncio.DatagramProtocol):
         mapping.transport.sendto(data)
         self.stats.uploaded += len(data)
 
+    def invalidate(self):
+        self.generation += 1
+        for flow in list(self.flows.values()):
+            flow.close()
+        while not self.queue.empty():
+            self.queue.get_nowait()
+            self.queue.task_done()
+
     async def stop(self):
+        self.engine.udp_hubs.discard(self)
         if self.transport:
             self.transport.close()
         if self.worker:

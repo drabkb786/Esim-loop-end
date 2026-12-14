@@ -5,6 +5,7 @@ This checkout contains an independent engine and tests. It does not bundle the r
 | Dependency | Role | Upstream notices |
 |---|---|---|
 | h11 0.16.0 | HTTP/1.1 framing | [MIT · Nathaniel J. Smith and other contributors](https://github.com/python-hyper/h11/blob/v0.16.0/LICENSE.txt) |
+| psutil 7.2.2 | Host network interfaces and lab process measurements | [BSD-3-Clause · Giampaolo Rodola and contributors](https://github.com/giampaolo/psutil/blob/9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1/LICENSE) |
 | AsyncSSH 2.24.2 | Optional SSH client | [Copyright and licensing terms · Ron Frederick and others](https://github.com/ronf/asyncssh/blob/v2.24.2/COPYRIGHT), [EPL-2.0](https://github.com/ronf/asyncssh/blob/v2.24.2/LICENSE) with secondary-license conditions |
 | websockets 17.4 | Optional WS and WSS | [BSD-3-Clause · Aymeric Augustin and contributors](https://github.com/python-websockets/websockets/blob/17.4/LICENSE) |
 | cryptography | AsyncSSH dependency, local certificate fixtures | [Project licenses](https://github.com/pyca/cryptography/blob/main/LICENSE) |

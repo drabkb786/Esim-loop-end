@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esim-loop-end"
-version = "0.2.0a1"
+version = "0.3.0a1"
 description = "Policy-controlled asyncio forwarding for authorized networks"
 requires-python = ">=3.11"
 readme = "README.md"
-dependencies = ["h11==0.16.0"]
+dependencies = ["h11==0.16.0", "psutil==7.2.2"]
 
 [project.optional-dependencies]
 ssh = ["asyncssh==2.24.2"]

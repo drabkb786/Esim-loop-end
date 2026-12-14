@@ -1,0 +1,28 @@
+revision = 1
+
+[recovery]
+interval = 10
+timeout = 3
+misses = 2
+base_delay = 1
+max_delay = 30
+attempts = 6
+window = 60
+stable_after = 60
+fail_after = 2
+cooldown = 60
+failback_successes = 2
+poll_interval = 5
+debounce = 2
+watchdog_timeout = 30
+restart_limit = 5
+restart_window = 120
+
+[[listeners]]
+name = "local-web"
+mode = "tcp"
+bind = "127.0.0.1:18080"
+target = "127.0.0.1:18000"
+recover = true
+health_check = "http"
+backup_targets = ["127.0.0.1:18001"]

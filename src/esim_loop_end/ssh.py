@@ -35,6 +35,10 @@ class Pool:
         self.bridge_task = None
         self.active = 0
         self.established = 0
+        self.on_disconnect = None
+        self.watcher = None
+        self.idle = asyncio.Event()
+        self.idle.set()
 
     async def wrap(self, stream, ws, outer):
         try:
@@ -58,6 +62,7 @@ class Pool:
                     r.server.host, r.server.port, ssl=r.context, server_hostname=r.server.host,
                     ssl_handshake_timeout=self.limits.setup_timeout,
                 )
+                outer[1].get_extra_info("socket").setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
             else:
                 ws = await open_ws(r, self.limits.setup_timeout)
             client, peer = await connected_pair()
@@ -94,15 +99,25 @@ class Pool:
             await self.stop()
             raise
 
-    async def open(self, addr):
+    async def watch(self, connection):
+        await connection.wait_closed()
+        if self.on_disconnect and self.connection is connection:
+            self.on_disconnect(self)
+
+    async def open(self, addr, *, supervised=False, probe=False):
         async with self.lock:
-            if self.active >= self.route.channels:
+            if not probe and self.active >= self.route.channels:
                 raise ConnectionError("SSH channel capacity reached")
             if not self.connection or self.connection.is_closed():
+                if supervised and not probe:
+                    raise ConnectionError("supervisor must establish SSH first")
                 await self.stop()
                 self.connection = await self.connect()
+                if self.on_disconnect:
+                    self.watcher = asyncio.create_task(self.watch(self.connection))
                 self.established += 1
             self.active += 1
+            self.idle.clear()
             conn = self.connection
         try:
             return await conn.open_connection(addr.host, addr.port, encoding=None)
@@ -112,8 +127,14 @@ class Pool:
 
     def release(self):
         self.active -= 1
+        if not self.active:
+            self.idle.set()
 
     async def stop(self):
+        if self.watcher:
+            watcher, self.watcher = self.watcher, None
+            watcher.cancel()
+            await asyncio.gather(watcher, return_exceptions=True)
         if self.connection:
             self.connection.close()
             with suppress(Exception):

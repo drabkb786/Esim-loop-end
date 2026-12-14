@@ -1,4 +1,5 @@
 import ipaddress
+import math
 import os
 import re
 import ssl
@@ -26,6 +27,26 @@ class Limits:
 
 
 @dataclass(frozen=True)
+class Recovery:
+    interval: float = 30
+    timeout: float = 5
+    misses: int = 3
+    base_delay: float = 1
+    max_delay: float = 60
+    stable_after: float = 60
+    attempts: int = 6
+    window: float = 60
+    fail_after: int = 2
+    cooldown: float = 60
+    failback_successes: int = 2
+    poll_interval: float = 5
+    debounce: float = 2
+    watchdog_timeout: float = 30
+    restart_limit: int = 5
+    restart_window: float = 120
+
+
+@dataclass(frozen=True)
 class Listener:
     name: str
     mode: str
@@ -39,6 +60,10 @@ class Listener:
     context: ssl.SSLContext | None = field(default=None, repr=False)
     sources: tuple = ()
     health_target: Endpoint | None = None
+    recover: bool = False
+    health_check: str = "connect"
+    backup_routes: tuple[str, ...] = ()
+    backup_targets: tuple[Endpoint, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -61,6 +86,7 @@ class Settings:
     listeners: tuple[Listener, ...]
     routes: tuple[Route, ...]
     revision: int
+    recovery: Recovery = Recovery()
 
 
 def table(data, allowed):
@@ -72,6 +98,20 @@ def integer(value, maximum=65535):
     if type(value) is not int or not 1 <= value <= maximum:
         raise ConfigError("expected positive integer within configured bounds")
     return value
+
+
+def recovery_options(data):
+    table(data, " ".join(Recovery.__annotations__))
+    for key, value in data.items():
+        if Recovery.__annotations__[key] is int:
+            integer(value, 4096)
+        elif (type(value) not in (int, float) or not 0.05 <= value <= 86400
+              or not math.isfinite(value)):
+            raise ConfigError("recovery durations must be finite seconds in [0.05, 86400]")
+    opts = Recovery(**data)
+    if opts.base_delay > opts.max_delay or opts.watchdog_timeout < 2:
+        raise ConfigError("invalid retry or watchdog timing")
+    return opts
 
 
 def name(value):
@@ -163,7 +203,7 @@ def listener(base, data, routes):
     fields = "name mode bind"
     fields += " allow" if dynamic else " target"
     if not gateway and mode != "udp":
-        fields += " health_target"
+        fields += " health_target recover health_check backup_routes backup_targets"
     if not gateway and mode not in ("tls", "udp"):
         fields += " route"
     if mode in ("http", "https", "socks5"):
@@ -205,6 +245,27 @@ def listener(base, data, routes):
     selected = data.get("route")
     if selected is not None and selected not in routes:
         raise ConfigError("unknown route")
+    recover = data.get("recover", False)
+    check = data.get("health_check", "connect")
+    if type(recover) is not bool or check not in ("connect", "echo", "http"):
+        raise ConfigError("invalid recovery setting")
+    if not recover and data.keys() & {"backup_routes", "backup_targets", "health_check"}:
+        raise ConfigError("health checks and backups require recover=true")
+    if recover and (dynamic and not selected or not (probe or target)):
+        raise ConfigError("dynamic recovery needs an SSH route and an approved health target")
+    backups, targets = data.get("backup_routes", []), data.get("backup_targets", [])
+    if type(backups) is not list or type(targets) is not list:
+        raise ConfigError("backups must be arrays")
+    backups = tuple(name(n) for n in backups)
+    targets = tuple(Endpoint.parse(n) for n in targets)
+    if (backups and not selected or targets and selected or selected in backups
+            or target in targets or len(set(backups)) != len(backups)
+            or len(set(targets)) != len(targets) or len(backups) + len(targets) > 8
+            or any(n not in routes for n in backups)
+            or any(t.ip and not acceptable(t.ip) for t in targets)):
+        raise ConfigError("invalid or incompatible backup endpoint")
+    if recover and not probe:
+        probe = target
     udp = data.get("udp", False)
     if type(udp) is not bool or (udp and selected):
         raise ConfigError("UDP requires an explicit direct listener")
@@ -219,14 +280,15 @@ def listener(base, data, routes):
     if mode in ("tls", "https", "tls_gateway", "wss_gateway"):
         context = tls_context(base, data, server=mode != "tls", mutual=gateway)
     return Listener(name(data["name"]), mode, bind, target, allowed, selected, user,
-                    password, udp, context, sources, probe)
+                    password, udp, context, sources, probe, recover, check, backups, targets)
 
 
 def load(filename: str | Path) -> Settings:
     try:
         path = Path(filename).resolve()
         data = tomllib.loads(path.read_text(encoding="utf-8"))
-        table(data, "revision limits listeners routes")
+        table(data, "revision limits listeners routes recovery")
+        recovery = recovery_options(data.get("recovery", {}))
         opts = data.get("limits", {})
         table(opts, " ".join(Limits.__annotations__))
         limits = Limits(**{key: integer(value) for key, value in opts.items()})
@@ -240,9 +302,25 @@ def load(filename: str | Path) -> Settings:
         bound = frozenset(l.bind for l in listeners)
         if len(bound) != len(listeners) or any(l.allowed & bound for l in listeners):
             raise ConfigError("duplicate bind or self-forwarding policy")
+        modes = {r.name: r.mode for r in routes}
+        owners = {}
+        managed = {}
+        for item in listeners:
+            if bound.intersection(item.backup_targets):
+                raise ConfigError("backup points to a listener")
+            if not item.route:
+                continue
+            for server in (item.route, *item.backup_routes):
+                if (modes[server] != modes[item.route]
+                        or owners.setdefault(server, item.route) != item.route):
+                    raise ConfigError("backup route must be exclusive and match transport mode")
+            profile = (item.recover, item.health_target if item.recover else None,
+                       item.health_check, item.backup_routes)
+            if managed.setdefault(item.route, profile) != profile:
+                raise ConfigError("shared routes require identical supervision")
         if any(r.server in bound for r in routes):
             raise ConfigError("SSH route points to local listener")
-        return Settings(path, limits, listeners, routes, integer(data.get("revision", 1), 2**63-1))
+        return Settings(path, limits, listeners, routes, integer(data.get("revision", 1), 2**63-1), recovery)
     except ConfigError:
         raise
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:

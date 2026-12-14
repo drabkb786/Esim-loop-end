@@ -1,7 +1,7 @@
 import asyncio
 import ipaddress
 import logging
-import socket
+import time
 from collections import deque
 
 from . import http, socks
@@ -9,7 +9,9 @@ from .datagrams import DatagramHub
 from .ssh import Pool
 from .websocket import gateway
 from .ownership import InstanceLock
-from .policy import Denied, resolve
+from .network import monitor
+from .policy import Denied
+from .recovery import Supervisor, heartbeat, open_target
 from .relay import Stats, close, relay
 
 log = logging.getLogger("esim_loop_end")
@@ -35,25 +37,13 @@ class Session:
 
     async def dial(self, target):
         listener = self.listener
-        candidates = await resolve(target, listener.allowed, self.engine.bound)
-        for index, addr in enumerate(candidates):
-            try:
-                if listener.route:
-                    pool = self.engine.pools[listener.route]
-                    self.upstream = await pool.open(addr)
-                    self.pool = pool
-                    return
-                kwargs = {}
-                if listener.mode == "tls":
-                    kwargs.update(ssl=listener.context, server_hostname=target.host)
-                self.upstream = await asyncio.open_connection(addr.host, addr.port, **kwargs)
-                self.upstream[1].get_extra_info("socket").setsockopt(
-                    socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1
-                )
-                return
-            except OSError:
-                if listener.route or listener.mode == "tls" or self.upstream or index == len(candidates) - 1:
-                    raise
+        group = self.engine.supervisors.get(listener.name)
+        if group:
+            self.upstream, self.pool = await group.open(listener, target)
+            return
+        pool = self.engine.pools.get(listener.route)
+        self.upstream = await open_target(listener, target, self.engine.bound, pool)
+        self.pool = pool
 
     async def forward(self):
         self.promote()
@@ -96,9 +86,55 @@ class Engine:
         self.servers = []
         self.hubs = []
         self.udp_count = 0
+        self.udp_hubs = set()
+        self.supervisors = {}
+        self.groups = []
+        self.network_task = None
         self.opening = 0
         self.attempts = deque()
         self.running = False
+
+    @property
+    def healthy(self):
+        if not self.running or (self.network_task and self.network_task.done()):
+            return False
+        now = time.monotonic()
+        return all(not group.worker.done() and now - group.last_tick <
+                   self.settings.recovery.timeout + 10 for group in self.groups)
+
+    def status(self):
+        return {
+            "live": self.healthy,
+            "ready": self.healthy and all(group.ready for group in self.groups),
+            "groups": {g.listener.name: g.snapshot() for g in self.groups},
+        }
+
+    def supervise(self):
+        grouped = {}
+        for listener in self.settings.listeners:
+            if not listener.recover:
+                continue
+            key = (listener.route, None if listener.route else listener.name)
+            if key not in grouped:
+                group = Supervisor(self, listener)
+                grouped[key] = group
+                self.groups.append(group)
+                group.start()
+            self.supervisors[listener.name] = grouped[key]
+        if self.groups:
+            self.network_task = asyncio.create_task(monitor(self), name="network-monitor")
+
+    def network_changed(self, available=True, *, external_only=False):
+        if not self.running:
+            return
+        for group in self.groups:
+            endpoints = ([self.pools[n].route.server for n in group.routes]
+                         if group.routes else group.targets)
+            if external_only and all(e.ip and e.ip.is_loopback for e in endpoints):
+                continue
+            group.network_changed(available)
+        for hub in tuple(self.udp_hubs):
+            hub.invalidate()
 
     def admit(self, listener, peer):
         limits = self.settings.limits
@@ -134,6 +170,7 @@ class Engine:
         try:
             async with session.setup:
                 await session.dial(listener.health_target)
+                await heartbeat(listener.health_check, listener.health_target, session.upstream)
             return (loop.time() - start) * 1000
         finally:
             await close(session.upstream and session.upstream[1])
@@ -165,6 +202,7 @@ class Engine:
             for server in self.servers:
                 await server.start_serving()
             self.running = True
+            self.supervise()
             return self
         except BaseException:
             await self.stop()
@@ -175,6 +213,11 @@ class Engine:
         for server in self.servers:
             server.close()
         try:
+            if self.network_task:
+                self.network_task.cancel()
+                await asyncio.gather(self.network_task, return_exceptions=True)
+                self.network_task = None
+            await asyncio.gather(*(group.halt() for group in self.groups))
             for hub in self.hubs:
                 await hub.stop()
             self.hubs.clear()
@@ -183,6 +226,9 @@ class Engine:
                 for task in pending:
                     task.cancel()
                 await asyncio.gather(*pending, return_exceptions=True)
+            await asyncio.gather(*(group.finish() for group in self.groups))
+            self.groups.clear()
+            self.supervisors.clear()
             await asyncio.gather(*(pool.stop() for pool in self.pools.values()))
             await asyncio.gather(*(server.wait_closed() for server in self.servers))
         finally:

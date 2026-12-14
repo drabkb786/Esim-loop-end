@@ -22,7 +22,7 @@ def keypair(path):
 
 
 @unittest.skipUnless(os.name == "posix" and shutil.which("sshd"), "OpenSSH server required")
-class SSH(Lab):
+class SSHLab(Lab):
     async def asyncSetUp(self):
         await super().asyncSetUp()
         certificates(self.root)
@@ -72,7 +72,8 @@ MaxSessions 0
             server.terminate()
         await asyncio.wait_for(server.wait(), 3)
 
-    async def setup_route(self, mode, channels=3, server_label="server"):
+    async def setup_route(self, mode, channels=3, server_label="server", recovery="", extra="",
+                          wrap=None, gateway_attempts=120):
         gateway_port = self.ssh
         mutual = mode in ("ssh_tls", "ssh_wss")
         if mode != "ssh":
@@ -81,6 +82,7 @@ MaxSessions 0
             cfg = f"""
 [limits]
 drain_timeout=1
+attempts_per_minute={gateway_attempts}
 [[listeners]]
 name="edge"
 mode="{gateway_mode}"
@@ -93,6 +95,9 @@ target="127.0.0.1:{self.ssh}"
             path.write_text(cfg)
             edge = await Engine(load(path)).start()
             self.addAsyncCleanup(edge.stop)
+            self.edge = edge
+        if wrap:
+            gateway_port = await wrap(gateway_port)
         p = port()
         cfg = f"""
 [limits]
@@ -111,7 +116,12 @@ channels={channels}
         if mutual:
             cfg += 'ca="ca.pem"\ncert="client.pem"\nkey="client.key"\n'
         cfg += tcp(p, self.target) + 'route="test"\n'
-        return p, await self.run_engine(cfg)
+        if recovery:
+            cfg = recovery + cfg[cfg.index("[[routes]]"):] + 'recover=true\nhealth_check="echo"\n'
+        return p, await self.run_engine(cfg + extra)
+
+
+class SSH(SSHLab):
 
     async def exchange_two(self, mode):
         p, engine = await self.setup_route(mode)

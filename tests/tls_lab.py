@@ -41,6 +41,7 @@ def certificates(root):
 
     ca = issue("ca")
     issue("server", ca)
+    issue("renewed", ca)
     issue("client", ca, client=True)
     issue("wrong", ca, wrong=True)
     issue("expired", ca, expired=True)

@@ -2,10 +2,11 @@
 
 A Python asyncio proxy and tunneling engine for authorized IP connections. It can run on a host connected through an eSIM, a physical SIM, Wi-Fi or Ethernet.
 
-**Phase 2 · 0.2.0a1 · Development build**  
-The engine and protocol handlers are implemented. Local Linux integration tests cover direct and SSH forwarding, TLS, HTTP, SOCKS and WebSockets. Real Loop eSIM service, carrier handover, Windows compatibility and production readiness remain unverified.
+**Phase 3 · 0.3.0a1 · Development build**
 
-[Setup guide](docs/SETUP.md) · [Test results](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
+The engine now monitors selected upstreams, reconnects interrupted tunnels and switches to explicitly authorized backups. Linux loopback tests cover forwarding and fault recovery. Live Loop eSIM service, carrier handover, full Windows support and production readiness remain unverified.
+
+[Setup guide](docs/SETUP.md) · [Recovery guide](docs/RECOVERY.md) · [Recovery trials](docs/PHASE-3.md) · [Core tests](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
 
 ## Start a local forward
 
@@ -34,6 +35,17 @@ curl --noproxy '*' http://127.0.0.1:18081/
 
 Stop both processes with Ctrl+C. The [setup guide](docs/SETUP.md) covers authenticated proxy access, certificate files, SSH trust, wrapped gateways, connection limits and diagnostics.
 
+## Automatic recovery
+
+Set `recover = true` on a supported listener to enable independent health checks. Existing configurations keep their on-demand behavior. A separate optional watchdog restarts failed workers.
+
+~~~sh
+esim-loop-end check examples/recovery.toml
+esim-loop-end watch examples/recovery.toml
+~~~
+
+Stop the previous example before starting this one. The [recovery example](examples/recovery.toml) expects local HTTP services on ports 18000 and 18001. See [how to test failover](docs/RECOVERY.md). A broken stream requires a fresh request from the client. The engine never replays its contents.
+
 ## Implemented modes
 
 | Mode | Current scope |
@@ -41,7 +53,7 @@ Stop both processes with Ctrl+C. The [setup guide](docs/SETUP.md) covers authent
 | TCP and UDP | Fixed targets, explicit IPv4 or IPv6 listeners, connected per-client UDP sockets |
 | HTTP and HTTPS proxy | Basic authentication, absolute-form HTTP/1.1, CONNECT and optional client-to-proxy TLS |
 | SOCKS4 and SOCKS5 | SOCKS4 IPv4 CONNECT, SOCKS5 authenticated CONNECT and optional direct UDP ASSOCIATE |
-| TLS | Verified outbound TLS 1.2 and 1.3 for one fixed target |
+| TLS | Verified outbound TLS 1.2 and 1.3 for a fixed target and approved backups |
 | SSH | Public-key authentication, route-specific host-key verification, shared connections and bounded channels |
 | SSH over TLS, WS or WSS | Fixed-target gateways, mutual TLS for remote wrappers and binary WebSocket framing. Plain WS is loopback-only. |
 
@@ -56,7 +68,7 @@ python -m unittest discover -v
 
 The complete suite also needs curl and the OpenSSH server executable on PATH. Tests create ephemeral keys and isolated listeners. Read [the evidence and limitations](docs/PHASE-2.md) before treating any mode as supported in a new environment.
 
-Automatic route recovery, failover and service supervision are scheduled for Phase 3. The web dashboard, cellular diagnostics and profile management are scheduled for Phase 4. A failed stream closes without replaying its data.
+See the [recovery test record](docs/PHASE-3.md) for measured timings and limitations. Phase 4 covers the web dashboard, cellular diagnostics, supported device interfaces and deployment.
 
 ## Project documents
 
@@ -64,7 +76,7 @@ Automatic route recovery, failover and service supervision are scheduled for Pha
 - [Phase 1 comparison of eight requested projects](docs/PHASE-1.md)
 - [Dependency and license research](docs/DEPENDENCIES.md)
 - [Third-party dependency register](THIRD_PARTY_NOTICES.md)
-- [Architecture and planned recovery states](docs/ARCHITECTURE.md)
+- [Original architecture and recovery design](docs/ARCHITECTURE.md)
 - [Protocol, mobile and fault test plan](docs/VERIFICATION.md)
 - [Pinned research inventory](docs/research/sources.json)
 

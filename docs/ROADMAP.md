@@ -2,13 +2,13 @@
 
 [Overview](../README.md) · [Research](PHASE-1.md) · [Architecture](ARCHITECTURE.md) · [Verification cases](VERIFICATION.md)
 
-**Current milestone · Phase 2 implemented in a Linux lab.** See the [test record](PHASE-2.md) for verified cases and open coverage. Phases 3–5 describe proposed work. Task IDs connect implementation decisions to observable results. No version, publication date or performance result is promised.
+**Current milestone · Phase 3 implemented in a Linux lab.** See the [recovery test record](PHASE-3.md) for verified cases and open coverage. Phases 4–5 describe proposed work. Task IDs connect implementation decisions to observable results. No version, publication date or performance result is promised.
 
 | Phase | Deliverable | Completion evidence | State |
 |---|---|---|---|
 | 1 · Research | Source comparison, license decisions, architecture and test design | Pinned sources, documented limits and reproducible file inventory | Complete for static research |
 | 2 · Engine | Usable local proxy, forwards, verified transports and gateway | [Local evidence for P1–P12 and O1](PHASE-2.md) | Alpha implemented, further coverage pending |
-| 3 · Recovery | Supervised routes, health monitoring, failover and process recovery | Reproducible failures and recovery R1–R6 | Planned |
+| 3 · Recovery | Supervised routes, health monitoring, failover and process recovery | [Measured local faults and R1–R6 coverage](PHASE-3.md) | Alpha implemented, device and deployment validation pending |
 | 4 · Management and deployment | Web UI, diagnostics, device adapters and packages | O2–O4, hardware evidence M1–M6 for claimed combinations | Planned |
 | 5 · Release | Audited source, install guide, verified binaries or packages and release notes | Repeatable clean installs, security reports, soak results and signed-off support matrix | Planned |
 
