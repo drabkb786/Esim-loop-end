@@ -9,7 +9,7 @@ from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 
 def certificates(root):
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
 
     def issue(label, ca=None, client=False, expired=False, wrong=False):
         private = ec.generate_private_key(ec.SECP256R1())

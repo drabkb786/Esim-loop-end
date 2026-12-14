@@ -45,7 +45,7 @@ class Endpoint:
     @classmethod
     def parse(cls, value: str, default_port=None):
         if not isinstance(value, str):
-            raise ValueError("invalid endpoint")
+            raise TypeError("invalid endpoint")
         match = re.fullmatch(r"(\[[^\]]+\]|[^:\[\]]+)(?::([0-9]{1,5}))?", value)
         if not match:
             raise ValueError("expected host:port or [IPv6]:port")

@@ -23,7 +23,7 @@ jobs:
       - name: Install review tools
         run: |
           python -m pip install ruff==0.17.7 bandit==1.9.4 mypy==1.19.1 pip-audit==2.10.1
-          python -m pip install -r requirements.txt
+          python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
           python -m pip check
       - name: Check syntax and lint
         run: |
@@ -47,6 +47,3 @@ jobs:
       - name: Audit locked runtime dependencies
         if: always()
         run: pip-audit --no-deps --disable-pip -r requirements.txt
-      - name: Collect wheel digest inventory
-        if: always()
-        run: python deploy/lock.py

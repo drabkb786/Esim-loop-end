@@ -13,9 +13,9 @@ from esim_loop_end.management import Manager
 from esim_loop_end.panel import app_for, credentials
 from esim_loop_end.revisions import Revisions
 
+from .recovery_lab import exchange, managed, until
 from .support import Lab, port
 from .test_core import tcp
-from .recovery_lab import exchange, managed, until
 from .test_ssh import SSHLab
 
 
@@ -81,9 +81,8 @@ class Console(Lab):
             await self.call("login", 401, key="invalid")
         await self.call("login", 429, key=self.keys["operator"])
         with patch.dict(os.environ, {"ESIM_OPERATOR_KEY": self.keys["viewer"],
-                                     "ESIM_VIEWER_KEY": self.keys["viewer"]}):
-            with self.assertRaises(ConfigError):
-                credentials()
+                                     "ESIM_VIEWER_KEY": self.keys["viewer"]}), self.assertRaises(ConfigError):
+            credentials()
 
     async def test_isolated_disconnection_and_listener_control(self):
         await self.login()

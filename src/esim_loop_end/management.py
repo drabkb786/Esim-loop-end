@@ -2,6 +2,7 @@ import asyncio
 import time
 from collections import Counter, deque
 from dataclasses import asdict
+from typing import TypedDict
 
 import psutil
 
@@ -15,6 +16,13 @@ from .revisions import Revisions, tunables
 from .watchdog import notify
 
 
+class SystemStatus(TypedDict):
+    cpu: float | None
+    rss: int | None
+    network: bool | None
+    changes: int
+
+
 class Manager:
     def __init__(self, path, port, modem_index=None):
         self.storage = Revisions(path)
@@ -23,10 +31,10 @@ class Manager:
         self.modem_index = modem_index
         self.engine = None
         self.busy = asyncio.Lock()
-        self.events = deque(maxlen=128)
-        self.rates = deque(maxlen=60)
+        self.events: deque[dict[str, str | float]] = deque(maxlen=128)
+        self.rates: deque[list[int]] = deque(maxlen=60)
         self.radio = {"status": "disabled" if modem_index is None else "pending"}
-        self.system = {"cpu": None, "rss": None, "network": None, "changes": 0}
+        self.system: SystemStatus = {"cpu": None, "rss": None, "network": None, "changes": 0}
         self.background = []
         self.pending = set()
         self.started = None
@@ -109,7 +117,10 @@ class Manager:
             monitored = self.engine and self.engine.network_task
             if monitored or tick % 5 == 0:
                 try:
-                    net = self.engine.observation if monitored else await asyncio.to_thread(snapshot)
+                    if self.engine and self.engine.network_task:
+                        net = self.engine.observation
+                    else:
+                        net = await asyncio.to_thread(snapshot)
                 except (psutil.Error, OSError, ValueError):
                     net = None
                 self.system["network"] = net.available if net else None
@@ -158,25 +169,25 @@ class Manager:
                 else:
                     tls = "mTLS" if item.mode.endswith("_gateway") else "TLS listener"
             metrics = asdict(self.stats[item.name]) if item.name in self.stats else {}
-            listeners.append(dict(name=item.name, mode=item.mode, bind=item.bind.authority,
-                                  enabled=on, state=state if on else "stopped", tls=tls,
-                                  clients=counts[item.name], route=item.route,
-                                  latency=group.latency_ms if ready and group else None, **metrics))
-        for item in settings.routes:
-            pool = engine.pools[item.name] if engine else None
+            listeners.append({"name": item.name, "mode": item.mode, "bind": item.bind.authority,
+                                  "enabled": on, "state": state if on else "stopped", "tls": tls,
+                                  "clients": counts[item.name], "route": item.route,
+                                  "latency": group.latency_ms if ready and group else None, **metrics})
+        for route in settings.routes:
+            pool = engine.pools[route.name] if engine else None
             connected = bool(pool and pool.connection and not pool.connection.is_closed())
-            active = any(configured["enabled"] and configured["route"] == item.name for configured in listeners)
-            routes.append(dict(name=item.name, mode=item.mode, connected=connected, active=active,
-                               channels=pool.active if pool else 0, capacity=item.channels,
-                               tls="verified" if connected and item.context else None))
+            active = any(configured["enabled"] and configured["route"] == route.name for configured in listeners)
+            routes.append({"name": route.name, "mode": route.mode, "connected": connected, "active": active,
+                               "channels": pool.active if pool else 0, "capacity": route.channels,
+                               "tls": "verified" if connected and route.context else None})
         uploaded, downloaded = self.totals()
         groups = engine.status()["groups"] if engine else {}
-        return dict(running=bool(engine and engine.running), busy=self.busy.locked(),
-                    live=bool(engine and engine.healthy), revision=settings.revision,
-                    generation=self.generation, uptime=int(now-self.started) if self.started else 0,
-                    clients=sessions, uploaded=uploaded, downloaded=downloaded,
-                    system=self.system, radio=self.radio, rates=list(self.rates),
-                    listeners=listeners, routes=routes, events=list(self.events), groups=groups)
+        return {"running": bool(engine and engine.running), "busy": self.busy.locked(),
+                    "live": bool(engine and engine.healthy), "revision": settings.revision,
+                    "generation": self.generation, "uptime": int(now-self.started) if self.started else 0,
+                    "clients": sessions, "uploaded": uploaded, "downloaded": downloaded,
+                    "system": self.system, "radio": self.radio, "rates": list(self.rates),
+                    "listeners": listeners, "routes": routes, "events": list(self.events), "groups": groups}
 
     async def change(self, body):
         if self.busy.locked():
@@ -231,8 +242,8 @@ class Manager:
         candidate = await asyncio.to_thread(self.storage.candidate, body.get("changes", {}),
                                             body.get("restore"))
         if preview:
-            return dict(options=tunables(candidate[0]), digest=candidate[2],
-                        revision=candidate[0].revision)
+            return {"options": tunables(candidate[0]), "digest": candidate[2],
+                        "revision": candidate[0].revision}
         new = await asyncio.to_thread(self.storage.apply, candidate, body.get("digest"))
         engine = self.engine
         if engine:

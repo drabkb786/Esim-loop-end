@@ -32,7 +32,8 @@ jobs:
           echo "/usr/sbin" >> "$GITHUB_PATH"
       - name: Install package
         run: |
-          python -m pip install ".[all]"
+          python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+          python -m pip install --no-deps ".[all]"
           python -m pip check
       - name: Check configuration and run integration tests
         run: |
@@ -57,7 +58,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-      - run: python -m pip install ".[all]"
+      - run: python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+      - run: python -m pip install --no-deps ".[all]"
       - run: python -m pip check
       - run: esim-loop-end check examples/recovery.toml
       - name: Test listeners, lock, monitoring and cancellation

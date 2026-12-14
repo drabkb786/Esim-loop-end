@@ -56,7 +56,7 @@ class DatagramHub(asyncio.DatagramProtocol):
         self.stats = engine.stats[listener.name]
         self.peer = peer
         self.controlled = peer is not None
-        self.queue = asyncio.Queue(32)
+        self.queue: asyncio.Queue[tuple[tuple, bytes]] = asyncio.Queue(32)
         self.flows = {}
         self.transport = None
         self.worker = None
@@ -97,7 +97,7 @@ class DatagramHub(asyncio.DatagramProtocol):
                     await self.send(addr, data)
             except (Denied, ValueError):
                 self.stats.rejected += 1
-            except Exception:
+            except (OSError, OverflowError):
                 self.stats.errors += 1
             finally:
                 self.queue.task_done()
@@ -135,6 +135,9 @@ class DatagramHub(asyncio.DatagramProtocol):
             self.flows[key] = mapping
             if self.controlled and not self.peer[1]:
                 self.peer = addr[:2]
+        if mapping.transport is None:
+            mapping.close()
+            raise ConnectionError("UDP mapping unavailable")
         mapping.touch()
         mapping.transport.sendto(data)
         self.stats.uploaded += len(data)
@@ -167,9 +170,17 @@ async def associate(session, host, port):
     hub = DatagramHub(session.engine, session.listener, (peer, port))
     try:
         await hub.start()
+        if hub.transport is None:
+            raise ConnectionError("UDP listener unavailable")
         addr = hub.transport.get_extra_info("sockname")
         await reply(writer, b"\x05\x00\x00" + pack_address(*addr[:2]))
         session.promote()
-        await reader.read(1)
+        while True:
+            try:
+                await asyncio.wait_for(reader.read(1), hub.limits.udp_idle)
+                break
+            except TimeoutError:
+                if not hub.flows:
+                    break
     finally:
         await hub.stop()

@@ -1,8 +1,9 @@
 FROM python:3.12-slim-bookworm AS wheels
 WORKDIR /build
-COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY requirements.txt pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
 COPY src ./src
-RUN python -m pip wheel --no-cache-dir --wheel-dir /wheels '.[all]'
+RUN python -m pip wheel --require-hashes --only-binary=:all: --no-cache-dir --wheel-dir /wheels -r requirements.txt \
+    && python -m pip wheel --no-deps --no-cache-dir --wheel-dir /wheels .
 
 FROM python:3.12-slim-bookworm
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOME=/state

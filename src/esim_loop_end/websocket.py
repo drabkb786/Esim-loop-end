@@ -1,10 +1,22 @@
 import asyncio
 import socket
+from typing import Any, TypedDict
 
 from .relay import close
 
-OPTIONS = dict(compression=None, max_size=65536, max_queue=4, write_limit=32768,
-               ping_interval=30, ping_timeout=5, close_timeout=2)
+
+class WebSocketOptions(TypedDict):
+    compression: None
+    max_size: int
+    max_queue: int
+    write_limit: int
+    ping_interval: int
+    ping_timeout: int
+    close_timeout: int
+
+
+OPTIONS: WebSocketOptions = {"compression": None, "max_size": 65536, "max_queue": 4, "write_limit": 32768,
+               "ping_interval": 30, "ping_timeout": 5, "close_timeout": 2}
 
 
 async def open_ws(route, timeout):
@@ -12,7 +24,7 @@ async def open_ws(route, timeout):
 
     server = route.server
     scheme = "wss" if route.context else "ws"
-    opts = {}
+    opts: dict[str, Any] = {}
     if route.context:
         opts.update(ssl=route.context, server_hostname=server.host)
     loop = asyncio.get_running_loop()
@@ -71,6 +83,7 @@ async def bridge(ws, stream, stats):
 
 async def gateway(engine, listener):
     from websockets.asyncio.server import serve
+    from websockets.exceptions import WebSocketException
 
     limits = engine.settings.limits
 
@@ -84,12 +97,12 @@ async def gateway(engine, listener):
         try:
             engine.opening += 1
             try:
-                async with asyncio.timeout(limits.setup_timeout):
+                async with asyncio.timeout(engine.settings.limits.setup_timeout):
                     stream = await asyncio.open_connection(listener.target.host, listener.target.port)
             finally:
                 engine.opening -= 1
             await bridge(ws, stream, stats)
-        except Exception:
+        except (OSError, WebSocketException, EOFError):
             stats.errors += 1
         finally:
             await close(stream and stream[1])

@@ -12,8 +12,9 @@ from unittest.mock import patch
 
 from esim_loop_end import relay
 from esim_loop_end.relay import close
-from .recovery_lab import Origin, managed, until
+
 from . import recovery_trials
+from .recovery_lab import Origin, managed, until
 from .recovery_trials import resources
 from .support import port
 from .test_core import tcp
@@ -61,8 +62,8 @@ class Throughput(SSHLab):
                 client.cancel()
             await asyncio.gather(*clients, return_exceptions=True)
         await asyncio.sleep(0.15)
-        return dict(before=before, active=active, after=resources(), cpu_ms=cpu_ms,
-                    elapsed_ms=round(1000 * seconds, 2), mib_per_second=round(8 / seconds, 2))
+        return {"before": before, "active": active, "after": resources(), "cpu_ms": cpu_ms,
+                    "elapsed_ms": round(1000 * seconds, 2), "mib_per_second": round(8 / seconds, 2)}
 
     async def test_transfer(self):
         asyncio.get_running_loop().set_debug(False)
@@ -104,7 +105,7 @@ class Memory(recovery_trials.Trials):
             before = tracemalloc.get_traced_memory()[0]
             gc.collect()
             after = tracemalloc.get_traced_memory()[0]
-            self.samples.append(dict(trial=number+1, traced_before=before, traced_after=after, **resources()))
+            self.samples.append({"trial": number+1, "traced_before": before, "traced_after": after, **resources()})
         return result
 
     async def test_trials(self):

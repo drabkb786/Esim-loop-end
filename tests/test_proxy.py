@@ -3,9 +3,9 @@ import base64
 import os
 import secrets
 import shutil
-import unittest
 import socket
 import struct
+import unittest
 from unittest.mock import patch
 
 from esim_loop_end import ConfigError
@@ -165,6 +165,18 @@ class Proxy(AuthLab):
         r, w = await self.socks(p)
         w.write(b"\x05\x01\x00\x01\x7f\0\0\x01\x00\x01")
         self.assertEqual((await r.readexactly(10))[1], 2)
+
+    async def test_idle_udp_control_releases_listener(self):
+        p = port()
+        config = "[limits]\nudp_idle=1\n" + self.proxy("socks5", p, "udp=true")
+        engine = await self.run_engine(config)
+        reader, writer = await self.socks(p)
+        writer.write(b"\x05\x03\x00\x01" + bytes(6))
+        response = await asyncio.wait_for(reader.readexactly(10), 2)
+        self.assertEqual(response[:2], b"\x05\x00")
+        self.assertEqual(await asyncio.wait_for(reader.read(1), 3), b"")
+        self.assertFalse(engine.udp_hubs)
+        self.assertEqual(engine.udp_count, 0)
 
     async def test_udp_fixed_and_association(self):
         loop = asyncio.get_running_loop()

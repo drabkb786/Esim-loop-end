@@ -88,8 +88,9 @@ class Devices(unittest.TestCase):
 @unittest.skipUnless(sys.platform == "linux", "Linux local terminal")
 class LocalOnly(Lab):
     async def test_masked_output_and_exclusive_owner(self):
-        from esim_loop_end.cellular import profiles_cli
         from io import StringIO
+
+        from esim_loop_end.cellular import profiles_cli
 
         row = ("AB" * 16, "1234", "disabled")
         with patch.dict(os.environ, HOME=str(self.root)), patch.object(

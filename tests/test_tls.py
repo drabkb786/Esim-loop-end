@@ -30,7 +30,7 @@ class TLS(AuthLab):
             p = port()
             cfg = tcp(p, upstream).replace('mode = "tcp"', f'mode = "tls"\nca = "{ca}.pem"')
             engine = await self.run_engine(cfg)
-            r, w = await self.connect(p)
+            r, _ = await self.connect(p)
             self.assertEqual(await asyncio.wait_for(r.read(1), 2), b"")
             self.assertEqual(engine.stats["tcp"].errors, 1)
             await engine.stop()

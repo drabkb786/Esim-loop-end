@@ -4,16 +4,17 @@ import logging
 import secrets
 import time
 from collections import deque
+from typing import Any
 
 from . import http, socks
 from .datagrams import DatagramHub
-from .ssh import Pool
-from .websocket import gateway
-from .ownership import InstanceLock
 from .network import monitor
+from .ownership import InstanceLock
 from .policy import Denied
 from .recovery import Supervisor, heartbeat, open_target
 from .relay import Stats, close, relay
+from .ssh import Pool
+from .websocket import gateway
 
 log = logging.getLogger("esim_loop_end")
 
@@ -98,7 +99,7 @@ class Engine:
         self.network_task = None
         self.observation = None
         self.opening = 0
-        self.attempts = deque()
+        self.attempts: deque[float] = deque()
         self.running = False
 
     @property
@@ -199,7 +200,7 @@ class Engine:
             if listener.mode in ("ws_gateway", "wss_gateway"):
                 endpoint = await gateway(self, listener)
             else:
-                kwargs = {}
+                kwargs: dict[str, Any] = {}
                 if listener.mode in ("https", "tls_gateway"):
                     kwargs.update(ssl=listener.context,
                                   ssl_handshake_timeout=self.settings.limits.setup_timeout,

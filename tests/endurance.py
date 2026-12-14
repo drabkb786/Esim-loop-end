@@ -41,9 +41,9 @@ class SeparateGateway(lab.Trials):
             group = self.engine.groups[0]
             await until(lambda: not self.engine.tasks and not group.attempt and not group.retiring)
             await asyncio.sleep(0.03)
-            sample = dict(cycle=number + 1, client=lab.resources(),
-                          gateway_rss=self.gateway.memory_info().rss,
-                          gateway_fds=self.gateway.num_fds())
+            sample = {"cycle": number + 1, "client": lab.resources(),
+                          "gateway_rss": self.gateway.memory_info().rss,
+                          "gateway_fds": self.gateway.num_fds()}
             self.observed.append(sample)
             print(json.dumps(sample), flush=True)
         return result
@@ -62,10 +62,10 @@ class SeparateGateway(lab.Trials):
         self.assertEqual(result["before"]["tasks"], result["after"]["tasks"])
         self.assertFalse(self.engine.tasks)
         self.assertFalse(self.link.sessions)
-        report = dict(python=platform.python_version(), platform=platform.system(),
-                      seconds=round(time.monotonic()-started, 3), source_sha256=digest,
-                      samples=self.observed, recovery={k: result[k] for k in (
-                          "p50_ms", "p95_ms", "max_ms", "passed", "failed", "before", "after")})
+        report = {"python": platform.python_version(), "platform": platform.system(),
+                      "seconds": round(time.monotonic()-started, 3), "source_sha256": digest,
+                      "samples": self.observed, "recovery": {k: result[k] for k in (
+                          "p50_ms", "p95_ms", "max_ms", "passed", "failed", "before", "after")}}
         Path(os.environ["RESULTS"]).write_text(json.dumps(report, indent=2) + "\n")
 
 

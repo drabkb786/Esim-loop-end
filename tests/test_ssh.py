@@ -7,6 +7,7 @@ import unittest
 import asyncssh
 
 from esim_loop_end import ConfigError, Engine, load
+from esim_loop_end.policy import Endpoint
 from esim_loop_end.relay import close
 
 from .support import Lab, port
@@ -74,7 +75,7 @@ MaxSessions 0
         await asyncio.wait_for(server.wait(), 3)
 
     async def setup_route(self, mode, channels=3, server_label="server", recovery="", extra="",
-                          wrap=None, gateway_attempts=120):
+                          wrap=None, gateway_attempts=120, limits=None):
         gateway_port = self.ssh
         mutual = mode in ("ssh_tls", "ssh_wss")
         if mode != "ssh":
@@ -117,6 +118,8 @@ channels={channels}
         if mutual:
             cfg += 'ca="ca.pem"\ncert="client.pem"\nkey="client.key"\n'
         cfg += tcp(p, self.target) + 'route="test"\n'
+        if limits:
+            cfg = limits + cfg[cfg.index("[[routes]]"):]
         if recovery:
             cfg = recovery + cfg[cfg.index("[[routes]]"):] + 'recover=true\nhealth_check="echo"\n'
         return p, await self.run_engine(cfg + extra)
@@ -157,7 +160,7 @@ class SSH(SSHLab):
         self.trust.write_text("lab " + keypair(self.root / "incorrect"))
         for mode in ("ssh", "ssh_tls", "ssh_wss"):
             p, engine = await self.setup_route(mode)
-            r, w = await self.connect(p)
+            r, _ = await self.connect(p)
             self.assertEqual(await asyncio.wait_for(r.read(), 6), b"")
             self.assertEqual(engine.pools["test"].established, 0)
             self.assertEqual(engine.stats["tcp"].errors, 1)
@@ -165,9 +168,29 @@ class SSH(SSHLab):
 
     async def test_invalid_outer_identity(self):
         p, engine = await self.setup_route("ssh_wss", server_label="wrong")
-        r, w = await self.connect(p)
+        r, _ = await self.connect(p)
         self.assertEqual(await asyncio.wait_for(r.read(), 6), b"")
         self.assertEqual(engine.pools["test"].established, 0)
+
+    async def test_probe_does_not_consume_one_client_channel(self):
+        p, engine = await self.setup_route("ssh", channels=1)
+        pool = engine.pools["test"]
+        target = Endpoint("127.0.0.1", self.target)
+        _, probe = await pool.open(target, probe=True)
+        try:
+            with self.assertRaises(ConnectionError):
+                await pool.open(target, probe=True)
+            reader, writer = await self.connect(p)
+            writer.write(b"traffic")
+            self.assertEqual(await asyncio.wait_for(reader.readexactly(7), 3), b"traffic")
+            self.assertEqual((pool.active, pool.probes), (1, 1))
+            self.assertFalse(pool.idle.is_set())
+            await close(writer)
+        finally:
+            await close(probe)
+            pool.release(probe=True)
+        await asyncio.wait_for(pool.idle.wait(), 3)
+        self.assertEqual((pool.active, pool.probes), (0, 0))
 
     async def test_channel_limit(self):
         p, engine = await self.setup_route("ssh", channels=1)

@@ -46,7 +46,7 @@ def prepare(args):
     if not Path("/usr/share/python-wheels").exists() and not shutil.which("virtualenv"):
         execute("apt-get", "update")
         execute("apt-get", "install", "-y", "python3-venv", "ca-certificates")
-    if subprocess.run(["id", "-u", USER], stdout=subprocess.DEVNULL,
+    if subprocess.run(["id", "-u", USER], check=False, stdout=subprocess.DEVNULL,
                       stderr=subprocess.DEVNULL).returncode:
         execute("useradd", "--system", "--user-group", "--no-create-home", "--home-dir", STATE,
                 "--shell", "/usr/sbin/nologin", USER)
@@ -69,7 +69,9 @@ def prepare(args):
             try:
                 execute(sys.executable, "-m", "venv", "--clear", release)
                 python = release / "bin/python"
-                execute(python, "-m", "pip", "install", "--disable-pip-version-check", str(package) + "[all]")
+                execute(python, "-m", "pip", "install", "--require-hashes", "--only-binary=:all:",
+                        "-r", SOURCE.parent / "requirements.txt")
+                execute(python, "-m", "pip", "install", "--no-index", str(package) + "[all]")
                 execute(python, "-m", "pip", "check")
                 (release / "installed").touch()
             finally:
@@ -101,7 +103,7 @@ def activate(release, start):
     owned(release, "check")
     current = BASE / "current"
     previous = current.resolve() if current.is_symlink() else None
-    active = subprocess.run(["systemctl", "is-active", "--quiet", UNIT.name]).returncode == 0
+    active = subprocess.run(["systemctl", "is-active", "--quiet", UNIT.name], check=False).returncode == 0
     system("daemon-reload")
     link("current", release)
     try:

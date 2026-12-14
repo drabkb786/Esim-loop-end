@@ -4,10 +4,10 @@ import logging
 import sys
 
 from .cellular import DeviceError, profiles_cli
-from .ownership import InstanceLock
-from .revisions import Revisions
 from .config import ConfigError, load
 from .engine import Engine
+from .ownership import InstanceLock
+from .revisions import Revisions
 from .watchdog import keep_alive, termination, watch
 
 

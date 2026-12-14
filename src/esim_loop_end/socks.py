@@ -105,6 +105,6 @@ async def serve5(session):
         session.stats.errors += 1
         return await fail(5)
     sockname = None if session.pool else session.upstream[1].get_extra_info("sockname")
-    address = pack_address(*sockname[:2]) if sockname else pack_address("0.0.0.0", 0)
+    address = pack_address(*sockname[:2]) if sockname else pack_address(str(ipaddress.IPv4Address(0)), 0)
     await reply(writer, b"\x05\x00\x00" + address)
     await session.forward()

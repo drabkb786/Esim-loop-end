@@ -20,7 +20,7 @@ def termination(stop):
     previous = {}
     try:
         signals = [signal.SIGTERM, signal.SIGINT]
-        if os.name == "nt":
+        if sys.platform == "win32":
             signals.append(signal.SIGBREAK)
         for sig in signals:
             previous[sig] = signal.getsignal(sig)
@@ -67,7 +67,7 @@ async def keep_alive(engine, stop):
 async def terminate(process, grace):
     if process.returncode is None:
         with suppress(ProcessLookupError):
-            if os.name == "nt":
+            if sys.platform == "win32":
                 try:
                     process.send_signal(signal.CTRL_BREAK_EVENT)
                 except OSError:
@@ -105,7 +105,7 @@ async def observe(process, timeout):
 async def supervise(settings, stop):
     config = settings.path
     opts = settings.recovery
-    history = deque()
+    history: deque[float] = deque()
     stopping = asyncio.create_task(stop.wait())
     env = dict(os.environ, ESIM_LOOP_WATCHED="1")
     for key in ("NOTIFY_SOCKET", "WATCHDOG_USEC", "WATCHDOG_PID"):
@@ -114,7 +114,7 @@ async def supervise(settings, stop):
         while not stop.is_set():
             worker = await asyncio.create_subprocess_exec(
                 sys.executable, "-m", "esim_loop_end", "run", str(config),
-                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
                 env=env, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
             )
             observation = asyncio.create_task(observe(worker, opts.watchdog_timeout))

@@ -61,18 +61,18 @@ class RecoveryLab(Lab):
             await self.origin.start(ctx)
             engine = await self.run_engine(managed(self.p, self.origin.port, tls=secure))
             group = engine.groups[0]
-            await until(lambda: group.ready)
+            await until(lambda group=group: group.ready)
             r, w = await self.connect(self.p)
             msg = b"record-before" + bytes([secure])
             w.write(msg)
             self.assertEqual(await asyncio.wait_for(r.readexactly(len(msg)), 2), msg)
             await self.origin.stop()
             self.assertEqual(await asyncio.wait_for(r.read(1), 2), b"")
-            await until(lambda: group.state == "backoff")
+            await until(lambda group=group: group.state == "backoff")
             self.assertTrue(engine.healthy)
             self.assertFalse(engine.status()["ready"])
             await self.origin.start(ctx)
-            await until(lambda: group.ready)
+            await until(lambda group=group: group.ready)
             await exchange(self.p)
             self.assertEqual(self.origin.uploads.count(msg), 1)
             await close(w)
@@ -315,13 +315,16 @@ class RecoveryLab(Lab):
             self.assertEqual(await receive(), b"STOPPING=1")
 
     def test_notification_encoding_and_restricted_host(self):
-        with patch.dict(os.environ, NOTIFY_SOCKET="@lab"), patch("sys.platform", "linux"):
-            with patch("esim_loop_end.watchdog.socket.socket") as factory:
-                notify("WATCHDOG=1")
-                sender = factory.return_value.__enter__.return_value
-                sender.sendto.assert_called_once_with(b"WATCHDOG=1", "\0lab")
-                factory.side_effect = PermissionError()
-                notify("STOPPING=1")
+        with (
+            patch.dict(os.environ, NOTIFY_SOCKET="@lab"),
+            patch("sys.platform", "linux"),
+            patch("esim_loop_end.watchdog.socket.socket") as factory,
+        ):
+            notify("WATCHDOG=1")
+            sender = factory.return_value.__enter__.return_value
+            sender.sendto.assert_called_once_with(b"WATCHDOG=1", "\0lab")
+            factory.side_effect = PermissionError()
+            notify("STOPPING=1")
 
     async def test_network_change_expires_udp_flow(self):
         p = port(udp=True)

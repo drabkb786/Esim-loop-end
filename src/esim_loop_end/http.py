@@ -83,7 +83,7 @@ async def copy_body(source, reader, dest, writer, timeout, stats, outbound):
             await send(dest, writer, h11.EndOfMessage(), timeout)
             return
         if not isinstance(event, h11.Data):
-            raise ValueError("unexpected HTTP event")
+            raise h11.RemoteProtocolError("unexpected HTTP event")
         await send(dest, writer, event, timeout)
         if outbound:
             stats.uploaded += len(event.data)
@@ -99,7 +99,7 @@ async def serve(session):
     try:
         req = await receive(inbound, reader, timeout)
         if not isinstance(req, h11.Request):
-            raise ValueError("request expected")
+            raise h11.RemoteProtocolError("request expected")
         auth = values(req, b"proxy-authorization")
         token = base64.b64encode(listener.user.encode() + b":" + listener.password)
         if len(auth) != 1 or not hmac.compare_digest(auth[0], b"Basic " + token):

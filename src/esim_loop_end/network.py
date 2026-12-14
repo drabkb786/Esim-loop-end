@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 import psutil
@@ -35,7 +36,7 @@ def routing_context():
             fields = line.split()
             if len(fields) >= 10 and fields[0] == "0" * 32 and fields[1] == "00":
                 yield tuple(fields[:6] + fields[8:])
-    if os.name == "nt":
+    if sys.platform == "win32":
         import winreg
 
         try:
@@ -71,7 +72,7 @@ def linux_addresses():
     if not lines and not v6:
         raise OSError("network state unavailable")
     addresses = set()
-    for previous, line in zip(lines, lines[1:]):
+    for previous, line in pairwise(lines):
         if "/32 host LOCAL" in line and previous.split():
             ip = ipaddress.ip_address(previous.split()[-1])
             if not (ip.is_loopback or ip.is_link_local or ip.is_unspecified):
@@ -149,9 +150,9 @@ async def monitor(engine):
         resumed = abs(wall - last) > max(15, 3 * opts.poll_interval)
         last = wall
         first = debounce.current is None
-        if debounce.update(sample, time.monotonic()) or resumed:
-            if not first or not sample.available:
-                engine.network_changed(sample.available, external_only=True)
+        changed = debounce.update(sample, time.monotonic()) or resumed
+        if changed and (not first or not sample.available):
+            engine.network_changed(sample.available, external_only=True)
         engine.observation = debounce.current
         delay = min(opts.poll_interval, opts.debounce) if debounce.pending else opts.poll_interval
         await asyncio.sleep(delay)

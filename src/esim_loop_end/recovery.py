@@ -7,6 +7,7 @@ import ssl
 import time
 from collections import deque
 from dataclasses import asdict, dataclass
+from typing import Any
 
 import h11
 
@@ -61,7 +62,7 @@ class RetryBudget:
         self.opts = options
         self.clock = clock
         self.uniform = uniform
-        self.times = deque()
+        self.times: deque[float] = deque()
 
     def reserve(self):
         now = self.clock()
@@ -121,7 +122,7 @@ async def open_target(listener, target, bound, pool=None, *, supervised=False,
     for index, addr in enumerate(addresses):
         if pool:
             return await pool.open(addr, supervised=supervised, probe=probe)
-        kwargs = {}
+        kwargs: dict[str, Any] = {}
         if listener.mode == "tls":
             kwargs.update(ssl=listener.context, server_hostname=target.host, ssl_shutdown_timeout=2)
         try:
@@ -147,7 +148,7 @@ class Supervisor:
         self.targets = (listener.health_target, *listener.backup_targets)
         self.count = len(self.routes or self.targets)
         self.budget = RetryBudget(self.opts)
-        self.history = deque(maxlen=128)
+        self.history: deque[Transition] = deque(maxlen=128)
         self.state = "stopped"
         self.reason = "initial"
         self.index = 0
@@ -348,7 +349,7 @@ class Supervisor:
                 self.retire(0)
                 self.primary_at = now + self.opts.cooldown
                 if error[1]:
-                    self.fail(*error, now)
+                    self.fail(error[0], error[1], now)
                 return
             self.passes += 1
             self.primary_at = now + self.opts.interval
@@ -365,7 +366,7 @@ class Supervisor:
             if not initial and not error[1] and self.misses < self.opts.misses:
                 self.transition("degraded", error[0])
                 return
-            self.fail(*error, now)
+            self.fail(error[0], error[1], now)
             return
         if self.since is None:
             self.since = now
@@ -380,7 +381,7 @@ class Supervisor:
         self.last_tick = now
         if self.fault:
             fault, self.fault = self.fault, None
-            self.fail(*fault, now)
+            self.fail(fault[0], fault[1], now)
         if self.state == "blocked":
             return 60
         if self.reset:

@@ -15,6 +15,7 @@ import psutil
 
 from esim_loop_end import recovery
 from esim_loop_end.relay import close
+
 from .recovery_lab import FAST, Origin, exchange, managed, until
 from .support import port
 from .test_ssh import SSHLab
@@ -37,8 +38,8 @@ def source_digest():
 
 def resources():
     proc = psutil.Process()
-    return dict(rss=proc.memory_info().rss, descriptors=proc.num_fds(),
-                tasks=len(asyncio.all_tasks()))
+    return {"rss": proc.memory_info().rss, "descriptors": proc.num_fds(),
+                "tasks": len(asyncio.all_tasks())}
 
 
 class Trials(SSHLab):
@@ -136,7 +137,7 @@ class Trials(SSHLab):
                 for number in range(count):
                     samples.append(await self.exercise(kind, number))
                     if (number + 1) % 30 == 0:
-                        checkpoints.append(dict(completed=number + 1, **resources()))
+                        checkpoints.append({"completed": number + 1, **resources()})
                 await asyncio.sleep(0.25)
                 draining = resources()
                 group = self.engine.groups[0]
@@ -151,18 +152,18 @@ class Trials(SSHLab):
                 else:
                     await self.origin.stop()
         elapsed = [round(row[4] - row[2], 3) for row in samples]
-        return dict(p50_ms=round(statistics.median(elapsed), 3), p95_ms=percentile(elapsed, 0.95),
-                    max_ms=max(elapsed), passed=len(samples), failed=0,
-                    before=before, checkpoints=checkpoints, draining=draining, after=after, samples=samples)
+        return {"p50_ms": round(statistics.median(elapsed), 3), "p95_ms": percentile(elapsed, 0.95),
+                    "max_ms": max(elapsed), "passed": len(samples), "failed": 0,
+                    "before": before, "checkpoints": checkpoints, "draining": draining, "after": after, "samples": samples}
 
     async def test_trials(self):
         asyncio.get_running_loop().set_debug(False)
         count = int(os.environ.get("TRIALS", "30"))
         self.assertGreater(count, 0)
-        report = dict(python=platform.python_version(), platform=platform.system(),
-                      source_sha256=source_digest(),
-                      columns=["trial", "detected_ms", "restored_ms", "ready_ms", "fresh_ms"],
-                      cases={})
+        report = {"python": platform.python_version(), "platform": platform.system(),
+                      "source_sha256": source_digest(),
+                      "columns": ["trial", "detected_ms", "restored_ms", "ready_ms", "fresh_ms"],
+                      "cases": {}}
         modes = ("tcp", "tls", "rotate", "loss", "delay", "dns", "ssh", "ssh_tls", "ssh_wss")
         chosen = os.environ.get("TRIAL_CASE")
         if chosen:

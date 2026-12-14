@@ -85,11 +85,11 @@ class Pool:
         import asyncssh
 
         r = self.route
-        opts = dict(username=r.user, config=None, client_keys=[r.identity],
-                    known_hosts=(list(r.keys), [], []), host_key_alias=r.alias,
-                    agent_path=None, preferred_auth="publickey", agent_forwarding=False,
-                    keepalive_interval=30, keepalive_count_max=3,
-                    login_timeout=self.limits.setup_timeout)
+        opts = {"username": r.user, "config": None, "client_keys": [r.identity],
+                    "known_hosts": (list(r.keys), [], []), "host_key_alias": r.alias,
+                    "agent_path": None, "preferred_auth": "publickey", "agent_forwarding": False,
+                    "keepalive_interval": 30, "keepalive_count_max": 3,
+                    "login_timeout": self.limits.setup_timeout}
         if r.mode == "ssh":
             return await asyncssh.connect(r.server.host, r.server.port, **opts)
         sock = await self.socket()

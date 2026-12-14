@@ -139,9 +139,12 @@ def tls_context(base, data, server=False, mutual=False):
             context.load_verify_locations(cafile=ca)
             context.verify_mode = ssl.CERT_REQUIRED
     else:
-        context = ssl.create_default_context(cafile=ca)
-    if hasattr(context, "keylog_filename"):
-        context.keylog_filename = None
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.verify_flags |= ssl.VERIFY_X509_STRICT
+        if ca:
+            context.load_verify_locations(cafile=ca)
+        else:
+            context.load_default_certs(ssl.Purpose.SERVER_AUTH)
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.maximum_version = ssl.TLSVersion.TLSv1_3
     if server or mutual or "cert" in data or "key" in data:
@@ -157,7 +160,7 @@ def require_ws():
         from websockets.asyncio import client, server
     except ImportError as exc:
         raise ConfigError("install the ws extra") from exc
-    if not (client.connect and server.serve):
+    if not (callable(client.connect) and callable(server.serve)):
         raise ConfigError("WebSocket support unavailable")
 
 
@@ -237,7 +240,7 @@ def listener(base, data, routes):
     allowed = frozenset(Endpoint.parse(t) for t in raw) if dynamic else frozenset([target])
     if not allowed or any(t.ip and not acceptable(t.ip) for t in allowed):
         raise ConfigError("empty or prohibited destination policy")
-    if gateway and not (target.ip and target.ip.is_loopback):
+    if gateway and not (target and target.ip and target.ip.is_loopback):
         raise ConfigError("gateway target must be a fixed loopback SSH service")
     if mode in ("ws_gateway", "wss_gateway"):
         require_ws()
@@ -305,8 +308,8 @@ def load(filename: str | Path, *, document=None) -> Settings:
         if len(bound) != len(listeners) or any(configured.allowed & bound for configured in listeners):
             raise ConfigError("duplicate bind or self-forwarding policy")
         modes = {r.name: r.mode for r in routes}
-        owners = {}
-        managed = {}
+        owners: dict[str, str] = {}
+        managed: dict[str, tuple] = {}
         for item in listeners:
             if bound.intersection(item.backup_targets):
                 raise ConfigError("backup points to a listener")

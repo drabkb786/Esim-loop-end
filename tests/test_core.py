@@ -49,9 +49,8 @@ class Core(Lab):
                     a.replace("127.0.0.1", "0.0.0.0"),
                     a + "typo=1", "revision=true\n" + a,
                     a + 'route="absent"', tcp(port(), 80, "169.254.169.254")]:
-            with self.subTest():
-                with self.assertRaises(ConfigError):
-                    self.config(bad)
+            with self.subTest(), self.assertRaises(ConfigError):
+                self.config(bad)
         target = Endpoint("127.0.0.1", self.target)
         with self.assertRaises(Denied):
             await resolve(target, frozenset(), frozenset())

@@ -24,7 +24,7 @@ HEADERS = {
 
 
 def credentials():
-    result = {}
+    result: dict[str, str] = {}
     for role in ("operator", "viewer"):
         value = os.environ.get("ESIM_" + role.upper() + "_KEY", "")
         if not value and role == "viewer":
@@ -39,8 +39,8 @@ def credentials():
 
 def app_for(manager, keys):
     authority = manager.reserved.authority
-    sessions = {}
-    failures = deque()
+    sessions: dict[str, tuple[str, str, float]] = {}
+    failures: deque[float] = deque()
 
     def reply(data, code=200):
         return web.json_response(data, status=code, headers=HEADERS)
@@ -83,7 +83,7 @@ def app_for(manager, keys):
                 sessions.pop(next(iter(sessions)))
             token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
             sessions[token] = (roles[0], csrf, now + 1800)
-            return reply(dict(role=roles[0], token=token, csrf=csrf))
+            return reply({"role": roles[0], "token": token, "csrf": csrf})
         auth = request.headers.get("Authorization", "")
         token = auth[7:] if auth.startswith("Bearer ") else ""
         if token not in sessions:
@@ -100,8 +100,8 @@ def app_for(manager, keys):
             return reply({"error": "Operator access required"}, 403)
         try:
             if request.path == "/api/config":
-                return reply(dict(options=tunables(manager.storage.settings),
-                                  backups=await asyncio.to_thread(manager.storage.backups)))
+                return reply({"options": tunables(manager.storage.settings),
+                                  "backups": await asyncio.to_thread(manager.storage.backups)})
             if request.path == "/api/action":
                 job = asyncio.create_task(manager.change(body))
                 manager.pending.add(job)

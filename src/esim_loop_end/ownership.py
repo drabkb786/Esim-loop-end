@@ -1,5 +1,6 @@
 import os
 import stat
+import sys
 
 
 class InstanceLock:
@@ -13,7 +14,7 @@ class InstanceLock:
         try:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise OSError("invalid lock")
-            if os.name == "nt":
+            if sys.platform == "win32":
                 import msvcrt
 
                 msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
