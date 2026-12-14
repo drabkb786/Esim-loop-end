@@ -4,6 +4,7 @@ import socket
 from unittest.mock import patch
 
 from esim_loop_end import ConfigError, Engine
+from esim_loop_end.engine import Session
 from esim_loop_end.policy import Denied, Endpoint, resolve
 from esim_loop_end.relay import close
 
@@ -85,6 +86,32 @@ class Core(Lab):
         await close(writer)
         await asyncio.wait_for(engine.stop(), 3)
         self.assertEqual(engine.opening, 0)
+
+    async def test_cancel_at_cleanup_closes_both_streams(self):
+        p = port()
+        engine = await self.run_engine(tcp(p, self.target))
+        started = asyncio.get_running_loop().create_future()
+
+        async def finish(session):
+            session.promote()
+            task = asyncio.current_task()
+            started.set_result((task, session.client[1], session.upstream[1]))
+            asyncio.get_running_loop().call_soon(task.cancel)
+
+        with patch.object(Session, "forward", finish):
+            reader, writer = await self.connect(p)
+            task, downstream, upstream = await asyncio.wait_for(started, 2)
+            try:
+                await asyncio.wait_for(asyncio.gather(task, return_exceptions=True), 2)
+                self.assertTrue(task.cancelled())
+                self.assertTrue(downstream.is_closing())
+                self.assertTrue(upstream.is_closing())
+                self.assertEqual(await asyncio.wait_for(reader.read(1), 2), b"")
+            finally:
+                downstream.close()
+                upstream.close()
+                await close(writer)
+        await asyncio.wait_for(engine.stop(), 3)
 
     async def test_admission_and_forced_shutdown(self):
         p = port()

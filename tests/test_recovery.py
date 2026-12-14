@@ -76,8 +76,8 @@ class RecoveryLab(Lab):
             await exchange(self.p)
             self.assertEqual(self.origin.uploads.count(msg), 1)
             await close(w)
-            await engine.stop()
-            await self.origin.stop()
+            await asyncio.wait_for(engine.stop(), 5)
+            await asyncio.wait_for(self.origin.stop(), 5)
 
     async def test_healthy_port_with_silent_replies(self):
         await self.origin.start()

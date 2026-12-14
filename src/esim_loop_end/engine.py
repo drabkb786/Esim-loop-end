@@ -78,7 +78,7 @@ class Session:
             if not self.ready:
                 self.engine.opening -= 1
             try:
-                await asyncio.gather(close(self.client[1]), close(self.upstream and self.upstream[1]))
+                await close(self.client[1], self.upstream and self.upstream[1])
             finally:
                 if self.pool:
                     self.pool.release()

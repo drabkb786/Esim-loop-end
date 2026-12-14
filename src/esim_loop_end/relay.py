@@ -15,13 +15,19 @@ class Stats:
     downloaded: int = 0
 
 
-async def close(writer):
-    if writer is None:
-        return
-    with suppress(Exception):
-        writer.close()
-        async with asyncio.timeout(2):
-            await writer.wait_closed()
+async def close(*writers):
+    closing = []
+    for writer in writers:
+        if writer is not None:
+            with suppress(Exception):
+                writer.close()
+                closing.append(writer)
+    if closing:
+        with suppress(TimeoutError):
+            async with asyncio.timeout(2):
+                for writer in closing:
+                    with suppress(Exception):
+                        await writer.wait_closed()
 
 
 async def relay(client, upstream, stats, limits):

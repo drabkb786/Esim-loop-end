@@ -48,11 +48,11 @@ class Pool:
             else:
                 await relay(stream, outer, Stats(), self.limits)
         finally:
-            await close(stream[1])
-            if outer:
-                await close(outer[1])
-            if ws is not None:
-                await ws.close()
+            try:
+                await close(stream[1], outer and outer[1])
+            finally:
+                if ws is not None:
+                    await ws.close()
 
     async def socket(self):
         r = self.route

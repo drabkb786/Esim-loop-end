@@ -60,7 +60,7 @@ class Link:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
             self.sessions.remove(w)
-            await asyncio.gather(close(w), close(other))
+            await close(w, other)
 
 
 class Tunnels(SSHLab):

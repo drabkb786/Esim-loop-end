@@ -4,6 +4,7 @@
 
 This release candidate is for authorized evaluation. The original work is proprietary and all rights are reserved.
 
+- Relay shutdown starts closing both sockets before waiting for either side. This prevents a cancellation during cleanup from stranding the accepted connection.
 - A client cancelled before its session begins releases the accepted socket and handshake slot immediately.
 - SSH health probes have a separate channel budget. The configured channel limit now counts client work alone.
 - Outbound TLS enforces strict chain validation. Ambient key logging is disabled, including when the calling shell sets `SSLKEYLOGFILE`.
