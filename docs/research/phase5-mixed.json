@@ -1,16 +1,16 @@
 {
   "python": "3.12.16",
   "platform": "Linux",
-  "source_sha256": "0db740b40a00df78999cb6da78529b1d7773465e705cc5716e182b7b77479dd0",
+  "source_sha256": "96a7b6662f9945b68dd1266a837f789dd2c2cd21af238cc927c30e4b53dbe223",
   "requested_seconds": 180,
-  "elapsed_seconds": 181.56,
-  "cpu_seconds": 4.637,
-  "rounds": 118,
-  "sessions": 357,
-  "bytes_each_direction": 11599872,
-  "tls_drain_expired": 118,
+  "elapsed_seconds": 182.71,
+  "cpu_seconds": 4.689,
+  "rounds": 119,
+  "sessions": 360,
+  "bytes_each_direction": 11698176,
+  "tls_drain_expired": 119,
   "before": {
-    "rss": 38256640,
+    "rss": 38285312,
     "descriptors": 11,
     "tasks": 1
   },
@@ -18,90 +18,90 @@
     {
       "seconds": 1.04,
       "rounds": 1,
-      "rss": 42147840,
+      "rss": 42094592,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 16.28,
+      "seconds": 16.32,
       "rounds": 11,
-      "rss": 42319872,
+      "rss": 42295296,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 31.57,
+      "seconds": 31.59,
       "rounds": 21,
-      "rss": 42377216,
+      "rss": 42299392,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 46.87,
+      "seconds": 46.8,
       "rounds": 31,
-      "rss": 42385408,
+      "rss": 42299392,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 62.18,
+      "seconds": 62.06,
       "rounds": 41,
-      "rss": 42401792,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 77.45,
+      "seconds": 77.32,
       "rounds": 51,
-      "rss": 42401792,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 92.73,
+      "seconds": 92.56,
       "rounds": 61,
-      "rss": 42401792,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 108.06,
+      "seconds": 107.83,
       "rounds": 71,
-      "rss": 42414080,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 123.27,
+      "seconds": 123.09,
       "rounds": 81,
-      "rss": 42414080,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 138.53,
+      "seconds": 138.38,
       "rounds": 91,
-      "rss": 42418176,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 153.81,
+      "seconds": 153.61,
       "rounds": 101,
-      "rss": 42418176,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     },
     {
-      "seconds": 169.03,
+      "seconds": 168.82,
       "rounds": 111,
-      "rss": 42487808,
+      "rss": 42303488,
       "descriptors": 27,
       "tasks": 13
     }
   ],
   "after": {
-    "rss": 42496000,
+    "rss": 42315776,
     "descriptors": 11,
     "tasks": 1
   }

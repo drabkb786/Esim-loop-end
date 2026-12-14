@@ -1,233 +1,233 @@
 {
   "python": "3.12.16",
   "platform": "Linux",
-  "seconds": 299.59,
-  "source_sha256": "0db740b40a00df78999cb6da78529b1d7773465e705cc5716e182b7b77479dd0",
+  "seconds": 298.024,
+  "source_sha256": "96a7b6662f9945b68dd1266a837f789dd2c2cd21af238cc927c30e4b53dbe223",
   "samples": [
     {
       "cycle": 1,
       "client": {
-        "rss": 44306432,
+        "rss": 44363776,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 25546752,
+      "gateway_rss": 25554944,
       "gateway_fds": 10
     },
     {
       "cycle": 50,
       "client": {
-        "rss": 49897472,
+        "rss": 50814976,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 29319168,
+      "gateway_rss": 29937664,
       "gateway_fds": 10
     },
     {
       "cycle": 100,
       "client": {
-        "rss": 52084736,
+        "rss": 52477952,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 31559680,
+      "gateway_rss": 32124928,
       "gateway_fds": 10
     },
     {
       "cycle": 150,
       "client": {
-        "rss": 52736000,
+        "rss": 53653504,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 31588352,
+      "gateway_rss": 32149504,
       "gateway_fds": 10
     },
     {
       "cycle": 200,
       "client": {
-        "rss": 54906880,
+        "rss": 55033856,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 31600640,
+      "gateway_rss": 32448512,
       "gateway_fds": 10
     },
     {
       "cycle": 250,
       "client": {
-        "rss": 56537088,
+        "rss": 56422400,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33189888,
+      "gateway_rss": 32989184,
       "gateway_fds": 10
     },
     {
       "cycle": 300,
       "client": {
-        "rss": 59072512,
+        "rss": 58159104,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33189888,
+      "gateway_rss": 32993280,
       "gateway_fds": 10
     },
     {
       "cycle": 350,
       "client": {
-        "rss": 59940864,
+        "rss": 59215872,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33193984,
+      "gateway_rss": 33017856,
       "gateway_fds": 10
     },
     {
       "cycle": 400,
       "client": {
-        "rss": 61886464,
+        "rss": 60375040,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33226752,
+      "gateway_rss": 33046528,
       "gateway_fds": 10
     },
     {
       "cycle": 450,
       "client": {
-        "rss": 63070208,
+        "rss": 61513728,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33230848,
+      "gateway_rss": 33046528,
       "gateway_fds": 10
     },
     {
       "cycle": 500,
       "client": {
-        "rss": 63913984,
+        "rss": 62738432,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32653312,
+      "gateway_rss": 32145408,
       "gateway_fds": 10
     },
     {
       "cycle": 550,
       "client": {
-        "rss": 64479232,
-        "descriptors": 21,
-        "tasks": 13
+        "rss": 64643072,
+        "descriptors": 20,
+        "tasks": 11
       },
-      "gateway_rss": 32653312,
+      "gateway_rss": 32145408,
       "gateway_fds": 10
     },
     {
       "cycle": 600,
       "client": {
-        "rss": 65605632,
+        "rss": 65761280,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32657408,
+      "gateway_rss": 32153600,
       "gateway_fds": 10
     },
     {
       "cycle": 650,
       "client": {
-        "rss": 66510848,
+        "rss": 66351104,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32673792,
+      "gateway_rss": 32116736,
       "gateway_fds": 10
     },
     {
       "cycle": 700,
       "client": {
-        "rss": 66514944,
+        "rss": 66351104,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32673792,
+      "gateway_rss": 32264192,
       "gateway_fds": 10
     },
     {
       "cycle": 750,
       "client": {
-        "rss": 66531328,
+        "rss": 66355200,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32673792,
+      "gateway_rss": 32784384,
       "gateway_fds": 10
     },
     {
       "cycle": 800,
       "client": {
-        "rss": 66535424,
+        "rss": 66359296,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32808960,
+      "gateway_rss": 32915456,
       "gateway_fds": 10
     },
     {
       "cycle": 850,
       "client": {
-        "rss": 66535424,
+        "rss": 66359296,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 32817152,
+      "gateway_rss": 32915456,
       "gateway_fds": 10
     },
     {
       "cycle": 900,
       "client": {
-        "rss": 66539520,
+        "rss": 66363392,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33345536,
+      "gateway_rss": 32927744,
       "gateway_fds": 10
     },
     {
       "cycle": 950,
       "client": {
-        "rss": 66539520,
+        "rss": 66383872,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 33869824,
+      "gateway_rss": 33067008,
       "gateway_fds": 10
     },
     {
       "cycle": 1000,
       "client": {
-        "rss": 66543616,
+        "rss": 66400256,
         "descriptors": 20,
         "tasks": 11
       },
-      "gateway_rss": 34398208,
+      "gateway_rss": 33853440,
       "gateway_fds": 10
     }
   ],
   "recovery": {
-    "p50_ms": 270.775,
-    "p95_ms": 339.773,
-    "max_ms": 484.712,
+    "p50_ms": 270.9,
+    "p95_ms": 331.035,
+    "max_ms": 789.23,
     "passed": 1000,
     "failed": 0,
     "before": {
-      "rss": 43978752,
+      "rss": 44019712,
       "descriptors": 20,
       "tasks": 11
     },
     "after": {
-      "rss": 66543616,
+      "rss": 66408448,
       "descriptors": 20,
       "tasks": 11
     }
