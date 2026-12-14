@@ -28,7 +28,7 @@ def normalize(host: str) -> str:
             socket.inet_aton(name)
         except OSError:
             return name
-        raise ValueError("ambiguous address")
+        raise ValueError("ambiguous address") from None
     return str(getattr(ip, "ipv4_mapped", None) or ip)
 
 
@@ -76,7 +76,7 @@ def acceptable(ip: IPAddress) -> bool:
         ip.is_unspecified or ip.is_multicast or ip.is_link_local
         or ip == ipaddress.ip_address("255.255.255.255")
         or ip in ipaddress.ip_network("0.0.0.0/8")
-        or ip in ipaddress.ip_network("::/96") and not ip.is_loopback
+        or (ip in ipaddress.ip_network("::/96") and not ip.is_loopback)
     )
 
 

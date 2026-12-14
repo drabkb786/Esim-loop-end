@@ -149,7 +149,7 @@ async def serve(session):
                 if not isinstance(response, h11.InformationalResponse) or response.status_code == 101:
                     raise ValueError("unsupported response")
         result = h11.Response(status_code=response.status_code, reason=response.reason,
-                              headers=headers(response) + [(b"connection", b"close")])
+                              headers=[*headers(response), (b"connection", b"close")])
     except (ConnectionError, TimeoutError, ValueError, h11.ProtocolError):
         session.stats.errors += 1
         return await reject(writer, 502)

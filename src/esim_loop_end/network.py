@@ -40,7 +40,7 @@ def routing_context():
         import winreg
 
         try:
-            command = Path(os.environ["SystemRoot"]) / "System32" / "route.exe"
+            command = Path(os.environ["SYSTEMROOT"]) / "System32" / "route.exe"
             routes = subprocess.run([str(command), "print"], capture_output=True, timeout=3,
                                     creationflags=subprocess.CREATE_NO_WINDOW, check=True)
             for row in routes.stdout.splitlines():

@@ -106,6 +106,9 @@ async def supervise(settings, stop):
     config = settings.path
     opts = settings.recovery
     history: deque[float] = deque()
+    flags = 0
+    if sys.platform == "win32":
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP
     stopping = asyncio.create_task(stop.wait())
     env = dict(os.environ, ESIM_LOOP_WATCHED="1")
     for key in ("NOTIFY_SOCKET", "WATCHDOG_USEC", "WATCHDOG_PID"):
@@ -114,7 +117,7 @@ async def supervise(settings, stop):
         while not stop.is_set():
             worker = await asyncio.create_subprocess_exec(
                 sys.executable, "-m", "esim_loop_end", "run", str(config),
-                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
+                creationflags=flags,
                 env=env, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
             )
             observation = asyncio.create_task(observe(worker, opts.watchdog_timeout))

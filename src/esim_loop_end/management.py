@@ -110,10 +110,11 @@ class Manager:
         tick = 0
         while True:
             try:
-                self.system.update(cpu=process.cpu_percent() if tick else None,
-                                   rss=process.memory_info().rss)
+                self.system["cpu"] = process.cpu_percent() if tick else None
+                self.system["rss"] = process.memory_info().rss
             except (psutil.Error, OSError):
-                self.system.update(cpu=None, rss=None)
+                self.system["cpu"] = None
+                self.system["rss"] = None
             monitored = self.engine and self.engine.network_task
             if monitored or tick % 5 == 0:
                 try:

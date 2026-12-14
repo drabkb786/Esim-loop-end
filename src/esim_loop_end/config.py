@@ -256,14 +256,14 @@ def listener(base, data, routes):
         raise ConfigError("invalid recovery setting")
     if not recover and data.keys() & {"backup_routes", "backup_targets", "health_check"}:
         raise ConfigError("health checks and backups require recover=true")
-    if recover and (dynamic and not selected or not (probe or target)):
+    if recover and ((dynamic and not selected) or not (probe or target)):
         raise ConfigError("dynamic recovery needs an SSH route and an approved health target")
     backups, targets = data.get("backup_routes", []), data.get("backup_targets", [])
     if type(backups) is not list or type(targets) is not list:
         raise ConfigError("backups must be arrays")
     backups = tuple(name(n) for n in backups)
     targets = tuple(Endpoint.parse(n) for n in targets)
-    if (backups and not selected or targets and selected or selected in backups
+    if ((backups and not selected) or (targets and selected) or selected in backups
             or target in targets or len(set(backups)) != len(backups)
             or len(set(targets)) != len(targets) or len(backups) + len(targets) > 8
             or any(n not in routes for n in backups)
@@ -280,7 +280,7 @@ def listener(base, data, routes):
         ref = name(data["password_env"])
         password = os.environ.get(ref, "").encode()
         if not 16 <= len(password) <= 255:
-            raise ConfigError("missing password or invalid length (16–255 bytes)")
+            raise ConfigError("missing password or invalid length (16-255 bytes)")
     context = None
     if mode in ("tls", "https", "tls_gateway", "wss_gateway"):
         context = tls_context(base, data, server=mode != "tls", mutual=gateway)

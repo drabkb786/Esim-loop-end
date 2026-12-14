@@ -1,5 +1,7 @@
 import asyncio
+import os
 import ssl
+from unittest.mock import patch
 
 from .support import echo, port
 from .test_core import tcp
@@ -23,6 +25,17 @@ class TLS(AuthLab):
             self.assertEqual(await asyncio.wait_for(r.readexactly(9), 2), b"encrypted")
             w.close()
             await engine.stop()
+
+    async def test_ambient_key_log_is_ignored(self):
+        output = self.root / "keylog"
+        config = tcp(port(), self.target).replace('mode = "tcp"', 'mode = "tls"\nca = "ca.pem"')
+        with patch.dict(os.environ, SSLKEYLOGFILE=str(output)):
+            ctx = self.config(config).listeners[0].context
+        self.assertIsNone(ctx.keylog_filename)
+        self.assertFalse(output.exists())
+        self.assertTrue(ctx.check_hostname)
+        self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(ctx.verify_flags & ssl.VERIFY_X509_STRICT)
 
     async def test_trust_failure(self):
         for label, ca in [("wrong", "ca"), ("expired", "ca"), ("server", "other")]:

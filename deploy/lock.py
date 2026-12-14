@@ -29,10 +29,10 @@ def wheels(name, version):
 
 
 if __name__ == "__main__":
-    for entry in Path("requirements.txt").read_text().splitlines():
-        if not entry or entry.startswith(" "):
+    for line in Path("requirements.txt").read_text().splitlines():
+        if not line or line.startswith(" "):
             continue
-        entry = entry.split()[0]
+        entry = line.split()[0]
         digests = sorted(set(wheels(*entry.split("=="))))
         if not digests:
             raise SystemExit("no supported wheel for " + entry)
