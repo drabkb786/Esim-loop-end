@@ -1,0 +1,317 @@
+{
+  "python": "3.12.16",
+  "cases": {
+    "direct": [
+      {
+        "before": {
+          "rss": 59445248,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59453440,
+          "descriptors": 26,
+          "tasks": 17
+        },
+        "after": {
+          "rss": 59453440,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "cpu_ms": 21.81,
+        "elapsed_ms": 22.41,
+        "mib_per_second": 357.02
+      },
+      {
+        "before": {
+          "rss": 59453440,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59453440,
+          "descriptors": 26,
+          "tasks": 17
+        },
+        "after": {
+          "rss": 59453440,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "cpu_ms": 10.54,
+        "elapsed_ms": 10.55,
+        "mib_per_second": 758.16
+      },
+      {
+        "before": {
+          "rss": 59453440,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59453440,
+          "descriptors": 26,
+          "tasks": 17
+        },
+        "after": {
+          "rss": 59453440,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "cpu_ms": 15.54,
+        "elapsed_ms": 15.54,
+        "mib_per_second": 514.85
+      }
+    ],
+    "16384": [
+      {
+        "before": {
+          "rss": 59453440,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59457536,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 19.53,
+        "elapsed_ms": 19.53,
+        "mib_per_second": 409.73
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 17.65,
+        "elapsed_ms": 17.65,
+        "mib_per_second": 453.16
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 18.14,
+        "elapsed_ms": 18.14,
+        "mib_per_second": 441.13
+      }
+    ],
+    "32768": [
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 17.08,
+        "elapsed_ms": 17.08,
+        "mib_per_second": 468.28
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 22.85,
+        "elapsed_ms": 22.85,
+        "mib_per_second": 350.18
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 16.8,
+        "elapsed_ms": 16.81,
+        "mib_per_second": 475.96
+      }
+    ],
+    "65536": [
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 33.54,
+        "elapsed_ms": 33.55,
+        "mib_per_second": 238.48
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 19.86,
+        "elapsed_ms": 19.86,
+        "mib_per_second": 402.82
+      },
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59461632,
+          "descriptors": 44,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "cpu_ms": 20.17,
+        "elapsed_ms": 20.41,
+        "mib_per_second": 392.0
+      }
+    ],
+    "ssh": [
+      {
+        "before": {
+          "rss": 59461632,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59482112,
+          "descriptors": 37,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59486208,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "cpu_ms": 49.21,
+        "elapsed_ms": 49.22,
+        "mib_per_second": 162.54
+      },
+      {
+        "before": {
+          "rss": 59486208,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59486208,
+          "descriptors": 37,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59486208,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "cpu_ms": 45.71,
+        "elapsed_ms": 45.72,
+        "mib_per_second": 174.99
+      },
+      {
+        "before": {
+          "rss": 59486208,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 59486208,
+          "descriptors": 37,
+          "tasks": 41
+        },
+        "after": {
+          "rss": 59486208,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "cpu_ms": 94.36,
+        "elapsed_ms": 94.37,
+        "mib_per_second": 84.77
+      }
+    ]
+  },
+  "ssh_connections": 1,
+  "idle_echo_checks_including_startup": 10
+}

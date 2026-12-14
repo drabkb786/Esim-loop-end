@@ -137,9 +137,12 @@ async def monitor(engine):
     debounce = Debounce(opts.debounce)
     last = time.time()
     while engine.running:
+        opts = engine.settings.recovery
+        debounce.seconds = opts.debounce
         try:
             sample = await asyncio.to_thread(snapshot)
         except (OSError, psutil.Error, ValueError):
+            engine.observation = None
             await asyncio.sleep(opts.poll_interval)
             continue
         wall = time.time()
@@ -149,5 +152,6 @@ async def monitor(engine):
         if debounce.update(sample, time.monotonic()) or resumed:
             if not first or not sample.available:
                 engine.network_changed(sample.available, external_only=True)
+        engine.observation = debounce.current
         delay = min(opts.poll_interval, opts.debounce) if debounce.pending else opts.poll_interval
         await asyncio.sleep(delay)

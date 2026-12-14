@@ -224,3 +224,21 @@ class ManagedSSH(SSHLab):
         await manager.engine.restart_route("test")
         self.assertFalse(manager.status()["routes"][0]["connected"])
         await exchange(p)
+
+class Sampling(Lab):
+    async def test_console_reuses_supervised_network_observation(self):
+        from esim_loop_end.network import NetworkState
+
+        self.config(managed(port(), self.target).replace("[recovery]", "[recovery]\npoll_interval=0.05"))
+        manager = Manager(self.path, port())
+        with patch("esim_loop_end.network.snapshot", return_value=NetworkState(True, b"test")), patch(
+            "esim_loop_end.management.snapshot"
+        ) as duplicate:
+            await manager.start()
+            try:
+                await until(lambda: manager.system["network"] is True and manager.rates, 5)
+                duplicate.assert_not_called()
+                self.assertIsNotNone(manager.system["rss"])
+                self.assertTrue(manager.rates)
+            finally:
+                await manager.close()

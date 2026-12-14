@@ -111,6 +111,7 @@ function listenerTable(full){
 function draw(){
   if(!data)return;
   const d=data, sys=d.system, live=d.running;
+  const offsets=Array.from(document.querySelectorAll("main .scroll"),node=>node.scrollLeft);
   $("title").textContent=page;
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("selected",b.dataset.page===page));
   $("controls").innerHTML=badge(d.busy?"updating":live?(d.live?"running":"failed"):"stopped")+
@@ -139,6 +140,7 @@ function draw(){
   }else if(page==="Events"){
     $("detail").innerHTML=card("Recent events",table(["Time","Source","Event"],d.events.slice().reverse().map(e=>[clock(e.at),esc(e.source),esc(e.message)]),"No events yet"))+card("Reconnection history",table(["Time","Group","State","Endpoint","Reason"],Object.entries(d.groups).flatMap(([name,g])=>g.history.map(h=>({...h,name}))).sort((a,b)=>b.time-a.time).slice(0,128).map(h=>[clock(h.time),esc(h.name),badge(h.state),h.endpoint,esc(h.reason)]),"No recovery transitions yet"));
   }else if(page==="Settings"&&!config){loadConfig();}
+  document.querySelectorAll("main .scroll").forEach((node,i)=>{if(offsets[i])node.scrollLeft=offsets[i];});
 }
 async function loadConfig(){
   config={loading:true};

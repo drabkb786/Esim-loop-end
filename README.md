@@ -2,11 +2,11 @@
 
 A Python asyncio proxy and tunneling engine for authorized IP connections. It can run on a host connected through an eSIM, a physical SIM, Wi-Fi or Ethernet.
 
-**Phase 3 · 0.3.0a1 · Development build**
+**Phase 4 · 0.4.0a1 · Development build**
 
-The engine now monitors selected upstreams, reconnects interrupted tunnels and switches to explicitly authorized backups. Linux loopback tests cover forwarding and fault recovery. Live Loop eSIM service, carrier handover, full Windows support and production readiness remain unverified.
+Monitor routes, manage connections and apply configuration changes from a local web console. Linux hosts can optionally read a ModemManager device. Profile operations are separate local commands. Live Loop eSIM service, carrier handover, full Windows support and production readiness remain unverified.
 
-[Setup guide](docs/SETUP.md) · [Recovery guide](docs/RECOVERY.md) · [Recovery trials](docs/PHASE-3.md) · [Core tests](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
+[Dashboard](docs/CONSOLE.md) · [Deployment](docs/DEPLOYMENT.md) · [Phase 4 tests](docs/PHASE-4.md) · [Setup](docs/SETUP.md) · [Recovery guide](docs/RECOVERY.md) · [Recovery trials](docs/PHASE-3.md) · [Core tests](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
 
 ## Start a local forward
 
@@ -34,6 +34,26 @@ curl --noproxy '*' http://127.0.0.1:18081/
 ~~~
 
 Stop both processes with Ctrl+C. The [setup guide](docs/SETUP.md) covers authenticated proxy access, certificate files, SSH trust, wrapped gateways, connection limits and diagnostics.
+
+## Open the console
+
+Stop the previous forward before starting this process. In an activated environment, use a private working copy of the example and enter a random operator key of 24–256 printable ASCII characters from a password manager.
+
+~~~sh
+python -m pip install '.[all]'
+umask 077
+mkdir -p local
+test -e local/config.toml || cp examples/local.toml local/config.toml
+read -rs -p 'Operator key ' ESIM_OPERATOR_KEY
+printf '\n'
+export ESIM_OPERATOR_KEY
+esim-loop-end panel local/config.toml
+~~~
+
+Visit **http://127.0.0.1:8790/** on the same computer. Sign in with the operator key. Use a separate viewer key for read-only access. The console reports observed payload traffic and health measurements. A configured listener alone cannot prove a usable mobile connection.
+
+- [Console and devices](docs/CONSOLE.md) covers permissions, session controls, local backups, optional modem diagnostics and eUICC safeguards.
+- [Deployment and rollback](docs/DEPLOYMENT.md) covers Docker, systemd, Ubuntu or Debian hosts, Windows user mode and local access from a workstation.
 
 ## Automatic recovery
 
@@ -68,7 +88,7 @@ python -m unittest discover -v
 
 The complete suite also needs curl and the OpenSSH server executable on PATH. Tests create ephemeral keys and isolated listeners. Read [the evidence and limitations](docs/PHASE-2.md) before treating any mode as supported in a new environment.
 
-See the [recovery test record](docs/PHASE-3.md) for measured timings and limitations. Phase 4 covers the web dashboard, cellular diagnostics, supported device interfaces and deployment.
+See the [recovery test record](docs/PHASE-3.md) for measured timings and limitations. See the [console and deployment report](docs/PHASE-4.md) for device simulations, CI coverage, performance and remaining work before a stable release.
 
 ## Project documents
 

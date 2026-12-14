@@ -33,9 +33,11 @@ class Manager:
         self.generation = 0
         self.previous = None
         self.stats = {}
+        for route in self.storage.settings.routes:
+            if route.server == self.reserved or (route.server.ip is None and route.server.port == port):
+                raise ConfigError("management port conflicts with SSH server")
         for item in self.storage.settings.listeners:
-            if (self.reserved in (item.bind, *item.allowed, *item.backup_targets)
-                    or any(r.server.port == port for r in self.storage.settings.routes)):
+            if self.reserved in (item.bind, *item.allowed, *item.backup_targets):
                 raise ConfigError("management endpoint conflicts with data configuration")
 
     def record(self, source, message):
@@ -104,16 +106,18 @@ class Manager:
                                    rss=process.memory_info().rss)
             except (psutil.Error, OSError):
                 self.system.update(cpu=None, rss=None)
-            if tick % 5 == 0:
+            monitored = self.engine and self.engine.network_task
+            if monitored or tick % 5 == 0:
                 try:
-                    net = await asyncio.to_thread(snapshot)
+                    net = self.engine.observation if monitored else await asyncio.to_thread(snapshot)
+                except (psutil.Error, OSError, ValueError):
+                    net = None
+                self.system["network"] = net.available if net else None
+                if net:
                     if before and net != before:
                         self.record("network", "interface, route or DNS changed")
                         self.system["changes"] += 1
-                    self.system["network"] = net.available
                     before = net
-                except (psutil.Error, OSError, ValueError):
-                    self.system["network"] = None
             if self.previous:
                 now = time.monotonic()
                 last, sent, received = self.previous

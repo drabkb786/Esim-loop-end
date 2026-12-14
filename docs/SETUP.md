@@ -11,6 +11,7 @@ The commands below assume an activated virtual environment in a checkout. Use a 
 | `python -m pip install .` | TCP, TLS, UDP, HTTP, HTTPS proxy and SOCKS |
 | `python -m pip install '.[ssh]'` | Also native SSH and SSH over TLS |
 | `python -m pip install '.[ws]'` | Also WebSocket gateway roles |
+| `python -m pip install '.[panel]'` | Adds the [local console](CONSOLE.md) to direct forwarding |
 | `python -m pip install '.[all]'` | All transports, including SSH over WS or WSS, and the full Python test dependencies |
 
 The CLI is also available as `python -m esim_loop_end`. Each process uses one TOML file. A small OS-locked file beside it prevents two owners. Its presence after shutdown is normal. The kernel releases ownership on exit.
@@ -25,6 +26,8 @@ esim-loop-end run examples/local.toml
 - `probe` opens and closes the configured upstream connection. It uses the same target policy, TLS checks and SSH route as a real session. It checks the primary specified by the file. Timing includes the selected health check. The default is connection setup only. Radio latency requires independent measurement.
 - `run` starts every listener or rolls back the startup. On SIGTERM or Ctrl+C on Linux, the engine stops accepting work, gives active sessions time to finish and closes the rest. To change settings, stop, validate the replacement and start it. Keep the previous configuration for rollback.
 - `watch` runs the engine under a local process watchdog with bounded restarts. Use either this command or an external supervisor for the worker. See the [recovery guide](RECOVERY.md) for the distinction between listener startup and service readiness.
+
+Use [the console guide](CONSOLE.md) for `panel`, `profiles`, offline `backup` and `restore`. The [deployment guide](DEPLOYMENT.md) covers systemd, Docker and Windows.
 
 ## Authenticated HTTP and SOCKS
 

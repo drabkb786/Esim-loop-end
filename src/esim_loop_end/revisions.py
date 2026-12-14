@@ -81,6 +81,7 @@ class Revisions:
             if restore not in self.backups() or changes:
                 raise ConfigError("invalid backup")
             backup = (self.folder / (restore + ".toml")).read_text(encoding="utf-8")
+            load(self.path, document=backup)
             old = tomllib.loads(backup)
             if not offline and any(old.get(k, []) != data.get(k, []) for k in ("routes", "listeners")):
                 raise ConfigError("topology changes require offline restore")

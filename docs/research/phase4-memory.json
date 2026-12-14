@@ -1,0 +1,34 @@
+[
+  {
+    "trial": 30,
+    "traced_before": 9544799,
+    "traced_after": 4314990,
+    "rss": 55394304,
+    "descriptors": 22,
+    "tasks": 15
+  },
+  {
+    "trial": 60,
+    "traced_before": 7817207,
+    "traced_after": 4336921,
+    "rss": 58667008,
+    "descriptors": 22,
+    "tasks": 15
+  },
+  {
+    "trial": 90,
+    "traced_before": 7873172,
+    "traced_after": 4355570,
+    "rss": 61087744,
+    "descriptors": 22,
+    "tasks": 15
+  },
+  {
+    "trial": 120,
+    "traced_before": 7930526,
+    "traced_after": 4375626,
+    "rss": 61378560,
+    "descriptors": 22,
+    "tasks": 15
+  }
+]

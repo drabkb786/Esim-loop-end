@@ -96,6 +96,7 @@ class Engine:
         self.supervisors = {}
         self.groups = []
         self.network_task = None
+        self.observation = None
         self.opening = 0
         self.attempts = deque()
         self.running = False

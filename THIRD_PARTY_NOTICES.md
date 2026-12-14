@@ -9,6 +9,9 @@ This checkout contains an independent engine and tests. It does not bundle the r
 | AsyncSSH 2.24.2 | Optional SSH client | [Copyright and licensing terms · Ron Frederick and others](https://github.com/ronf/asyncssh/blob/v2.24.2/COPYRIGHT), [EPL-2.0](https://github.com/ronf/asyncssh/blob/v2.24.2/LICENSE) with secondary-license conditions |
 | websockets 17.4 | Optional WS and WSS | [BSD-3-Clause · Aymeric Augustin and contributors](https://github.com/python-websockets/websockets/blob/17.4/LICENSE) |
 | cryptography | AsyncSSH dependency, local certificate fixtures | [Project licenses](https://github.com/pyca/cryptography/blob/main/LICENSE) |
+| aiohttp 3.14.5 | Optional local HTTP console | [Apache-2.0](https://github.com/aio-libs/aiohttp/blob/v3.14.5/LICENSE.txt) and [vendored llhttp MIT](https://github.com/nodejs/llhttp/blob/main/LICENSE) |
+| ModemManager and lpac | Optional external device commands, installed separately | [ModemManager](https://gitlab.freedesktop.org/mobile-broadband/ModemManager), [lpac licensing](https://github.com/estkme-group/lpac/blob/main/REUSE.toml) |
+| Playwright 1.62.0 | Browser automation in CI | [Apache-2.0](https://github.com/microsoft/playwright-python/blob/main/LICENSE) |
 | OpenSSH and curl | Independent test programs supplied by the OS | [OpenSSH notices](https://www.openssh.com/license.html), [curl license](https://curl.se/docs/copyright.html) |
 
 The [Phase 1 register](docs/DEPENDENCIES.md) distinguishes technical references from runtime dependencies. Before releasing a bundled build, generate the exact transitive inventory, include all applicable license texts and review the owner's choice of project license.
