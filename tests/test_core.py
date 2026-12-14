@@ -1,6 +1,7 @@
 import asyncio
 import os
 import socket
+from unittest.mock import patch
 
 from esim_loop_end import ConfigError, Engine
 from esim_loop_end.policy import Denied, Endpoint, resolve
@@ -62,6 +63,28 @@ class Core(Lab):
                 self.target, self.target + 1, name="busy"))).start()
         async with Engine(self.config(tcp(a, self.target))) as engine:
             self.assertTrue(engine.running)
+
+    async def test_cancel_before_session_start_releases_capacity(self):
+        p = port()
+        engine = await self.run_engine("[limits]\nhandshakes=1\n" + tcp(p, self.target))
+        track = engine.track
+
+        def cancel_immediately(listener, task):
+            track(listener, task)
+            task.cancel()
+
+        with patch.object(engine, "track", cancel_immediately):
+            reader, writer = await self.connect(p)
+            self.assertEqual(await asyncio.wait_for(reader.read(1), 2), b"")
+            await close(writer)
+        self.assertFalse(engine.tasks)
+        self.assertEqual(engine.opening, 0)
+        reader, writer = await self.connect(p)
+        writer.write(b"next")
+        self.assertEqual(await asyncio.wait_for(reader.readexactly(4), 2), b"next")
+        await close(writer)
+        await asyncio.wait_for(engine.stop(), 3)
+        self.assertEqual(engine.opening, 0)
 
     async def test_admission_and_forced_shutdown(self):
         p = port()

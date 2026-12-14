@@ -30,6 +30,7 @@ class Session:
         self.upstream = None
         self.pool = None
         self.ready = False
+        self.started = False
 
     def promote(self):
         if not self.ready:
@@ -51,7 +52,13 @@ class Session:
         self.promote()
         await relay(self.client, self.upstream, self.stats, self.limits)
 
+    def release_unstarted(self, task):
+        if task.cancelled() and not self.started:
+            self.engine.opening -= 1
+            self.client[1].close()
+
     async def run(self):
+        self.started = True
         try:
             async with self.setup:
                 if self.listener.mode in ("http", "https"):
@@ -164,7 +171,9 @@ class Engine:
             writer.close()
             return
         self.opening += 1
-        task = asyncio.create_task(Session(self, listener, (reader, writer)).run())
+        session = Session(self, listener, (reader, writer))
+        task = asyncio.create_task(session.run())
+        task.add_done_callback(session.release_unstarted)
         self.track(listener, task)
 
     def event(self, name, action):

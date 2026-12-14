@@ -4,6 +4,7 @@
 
 This release candidate is for authorized evaluation. The original work is proprietary and all rights are reserved.
 
+- A client cancelled before its session begins releases the accepted socket and handshake slot immediately.
 - SSH health probes have a separate channel budget. The configured channel limit now counts client work alone.
 - Outbound TLS enforces strict chain validation. Ambient key logging is disabled, including when the calling shell sets `SSLKEYLOGFILE`.
 - An idle SOCKS5 UDP association releases its control connection and port after the configured idle interval without active flows.

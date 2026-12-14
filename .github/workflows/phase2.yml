@@ -40,7 +40,7 @@ jobs:
           command -v sshd
           esim-loop-end check examples/local.toml
           esim-loop-end check examples/recovery.toml
-          python -m unittest discover -v
+          timeout --kill-after=10s 150s python -m unittest discover -v
       - name: Check dashboard in desktop and mobile Chrome
         if: matrix.python == '3.12'
         run: |
@@ -143,7 +143,8 @@ jobs:
           python -m pip check
           python -I -c 'import esim_loop_end, sys; from pathlib import Path; assert Path(esim_loop_end.__file__).is_relative_to(sys.prefix)'
           esim-loop-end check examples/recovery.toml
-          python -W always::ResourceWarning -m unittest discover -v 2>&1 | tee "$RUNNER_TEMP/wheel-test.log"
+          set -o pipefail
+          timeout --kill-after=10s 150s python -W always::ResourceWarning -m unittest discover -v 2>&1 | tee "$RUNNER_TEMP/wheel-test.log"
           grep -qx OK "$RUNNER_TEMP/wheel-test.log"
           if grep -Eq 'ResourceWarning|Task was destroyed|exception was never retrieved' "$RUNNER_TEMP/wheel-test.log"; then exit 1; fi
           RESULTS="$RUNNER_TEMP/smoke.json" SOAK_SECONDS=6 python -m tests.soak
