@@ -10,6 +10,7 @@ class Stats:
     accepted: int = 0
     rejected: int = 0
     errors: int = 0
+    drain_expired: int = 0
     uploaded: int = 0
     downloaded: int = 0
 
@@ -51,8 +52,11 @@ async def relay(client, upstream, stats, limits):
             for task in done:
                 task.result()
             if pending:
-                async with asyncio.timeout(limits.drain_timeout):
-                    await asyncio.gather(*pending)
+                completed, remaining = await asyncio.wait(pending, timeout=limits.drain_timeout)
+                for task in completed:
+                    task.result()
+                if remaining:
+                    stats.drain_expired += 1
         finally:
             for task in tasks:
                 task.cancel()

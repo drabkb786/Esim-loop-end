@@ -26,6 +26,29 @@ class TLS(AuthLab):
             w.close()
             await engine.stop()
 
+    async def test_half_close_allows_late_reply_then_bounds_tls_drain(self):
+        async def late(reader, writer):
+            try:
+                data = await reader.readexactly(4)
+                await asyncio.sleep(0.08)
+                writer.write(data)
+                await writer.drain()
+                await reader.read()
+            finally:
+                writer.close()
+                await writer.wait_closed()
+
+        target = await self.serve(late, ssl=server_context(self.root))
+        p = port()
+        config = tcp(p, target).replace('mode = "tcp"', 'mode = "tls"\nca = "ca.pem"')
+        engine = await self.run_engine("[limits]\ndrain_timeout=1\n" + config)
+        reader, writer = await self.connect(p)
+        writer.write(b"late")
+        writer.write_eof()
+        self.assertEqual(await asyncio.wait_for(reader.read(), 3), b"late")
+        self.assertEqual(engine.stats["tcp"].drain_expired, 1)
+        self.assertEqual(engine.stats["tcp"].errors, 0)
+
     async def test_ambient_key_log_is_ignored(self):
         output = self.root / "keylog"
         config = tcp(port(), self.target).replace('mode = "tcp"', 'mode = "tls"\nca = "ca.pem"')

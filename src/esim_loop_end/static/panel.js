@@ -99,11 +99,11 @@ function graph(rates){
 }
 function listenerTable(full){
   const cols=["Name","Mode","Bind","State","Clients","Check"];
-  if(full)cols.push("Upload","Download","Errors","TLS","SSH route");
+  if(full)cols.push("Upload","Download","Errors","Drain timeouts","TLS","SSH route");
   if(full&&operator())cols.push("Controls");
   return table(cols,data.listeners.map(l=>{
     const row=["<b>"+esc(l.name)+"</b>",esc(l.mode.toUpperCase()),'<span class="mono">'+esc(l.bind)+'</span>',badge(l.state),l.clients,l.latency==null?"—":l.latency+" ms"];
-    if(full)row.push(bytes(l.uploaded),bytes(l.downloaded),esc(l.errors),esc(l.tls),esc(l.route));
+    if(full)row.push(bytes(l.uploaded),bytes(l.downloaded),esc(l.errors),esc(l.drain_expired),esc(l.tls),esc(l.route));
     if(full&&operator())row.push(!data.running?"—":'<div class="actions">'+(l.enabled?btn("rebind","Restart",l.name)+btn("disable","Stop",l.name,"danger"):btn("enable","Start",l.name))+"</div>");
     return row;
   }),"No listeners configured");
