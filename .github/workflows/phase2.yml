@@ -198,3 +198,44 @@ jobs:
               '.assets[] | select(.name==$name and .digest==$digest and .state=="uploaded") | .name' "$metadata"
           done
           jq -r '"Verified draft " + .html_url + " on " + .target_commitish' "$metadata" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish-candidate:
+    needs: [local-fixtures, windows-lifecycle, containers, systemd, security, package]
+    if: >-
+      github.repository == 'drabkb786/Esim-loop-end' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.before == '628056fb56ecf5ac9b1ee099f51e1d376a58fda0' &&
+      github.event.head_commit.message == 'Publish verified Esim Loop End v0.5.0rc1 pre-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the reviewed draft after matching its tag, build and eight assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REVISION: 628056fb56ecf5ac9b1ee099f51e1d376a58fda0
+          TAG: v0.5.0rc1
+          MANIFEST: f9dd9bf07081ac1058cf75de552ce1252e34db751d425f1dff9edbf2013f5b15
+        run: |
+          set -euo pipefail
+          repo="repos/$GH_REPO"
+          release="$repo/releases/481690449"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "$repo/git/ref/tags/$TAG" --jq .object.sha)" = "$REVISION"
+          gh api "$repo/actions/runs/49297356611" | jq -e --arg sha "$REVISION" \
+            '.head_sha == $sha and .conclusion == "success"'
+          gh api "$release" > draft.json
+          jq -e --arg tag "$TAG" --arg sha "$REVISION" \
+            '.draft and .prerelease and .tag_name == $tag and .target_commitish == $sha
+             and (.assets | length == 8) and all(.assets[]; .state == "uploaded")' draft.json
+          jq -e --arg digest "sha256:$MANIFEST" 'any(.assets[]; .name=="SHA256SUMS" and .digest==$digest)' draft.json
+          jq -r '.assets[] | select(.name != "SHA256SUMS") |
+            ((.digest | ltrimstr("sha256:")) + "  " + .name)' draft.json | LC_ALL=C sort -k2,2 > SHA256SUMS
+          echo "$MANIFEST  SHA256SUMS" | sha256sum --strict --check
+          gh api --method PATCH "$release" -F draft=false -F prerelease=true -f make_latest=false > published.json
+          jq -e --arg tag "$TAG" '(.draft == false) and .prerelease and .tag_name == $tag
+            and (.assets | length == 8) and .published_at != null' published.json
+          jq -r '.html_url' published.json | tee -a "$GITHUB_STEP_SUMMARY"
