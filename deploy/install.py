@@ -52,7 +52,7 @@ def prepare(args):
                 "--shell", "/usr/sbin/nologin", USER)
     execute("install", "-d", "-o", USER, "-g", USER, "-m", "0700", STATE)
     if not CONFIG.exists():
-        execute("runuser", "-u", USER, "--", "/usr/bin/tee", CONFIG,
+        execute("/usr/sbin/runuser", "-u", USER, "--", "/usr/bin/tee", CONFIG,
                 input=(SOURCE.parent / "examples/local.toml").read_bytes(), stdout=subprocess.DEVNULL)
     if not ENV.exists():
         with ENV.open("x") as stream:
@@ -93,7 +93,7 @@ def environment():
 
 
 def owned(release, action, *rest):
-    execute("runuser", "-u", USER, "--", release / "bin/esim-loop-end", action, CONFIG, *rest,
+    execute("/usr/sbin/runuser", "-u", USER, "--", release / "bin/esim-loop-end", action, CONFIG, *rest,
             env=environment(), cwd=STATE)
 
 

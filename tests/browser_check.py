@@ -40,7 +40,7 @@ class Browser(Lab):
                 async def operate(selector):
                     await page.locator(selector).first.click()
                     await click("Confirm")
-                    await page.wait_for_function("!pending")
+                    await expect(page.locator("#app")).to_have_attribute("aria-busy", "false")
 
                 await page.locator("#key").fill(keys["operator"])
                 await click("Sign in")

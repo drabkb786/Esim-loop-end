@@ -169,7 +169,7 @@ document.addEventListener("click",async e=>{
     page=b.dataset.page;config=null;$("detail").replaceChildren();draw();return;
   }
   if(!b.dataset.action||!operator())return;
-  pending=true;
+  pending=true;$("app").setAttribute("aria-busy","true");
   const a=b.dataset.action,id=b.dataset.id;
   let body={action:a,id,generation:data.generation};
   try{
@@ -192,6 +192,6 @@ document.addEventListener("click",async e=>{
     body.confirm=body.action;
     await api("action",body);notice("Change applied");config=null;
   }catch(err){notice(err.message);}
-  finally{pending=false;await refresh();}
+  finally{pending=false;await refresh();$("app").setAttribute("aria-busy","false");}
 });
 if(auth)openConsole();
