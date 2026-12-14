@@ -34,6 +34,7 @@ class Pool:
         self.connection = None
         self.bridge_task = None
         self.active = 0
+        self.probes = 0
         self.established = 0
         self.on_disconnect = None
         self.watcher = None
@@ -60,7 +61,7 @@ class Pool:
             if r.mode == "ssh_tls":
                 outer = await asyncio.open_connection(
                     r.server.host, r.server.port, ssl=r.context, server_hostname=r.server.host,
-                    ssl_handshake_timeout=self.limits.setup_timeout,
+                    ssl_handshake_timeout=self.limits.setup_timeout, ssl_shutdown_timeout=2,
                 )
                 outer[1].get_extra_info("socket").setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
             else:
@@ -106,6 +107,8 @@ class Pool:
 
     async def open(self, addr, *, supervised=False, probe=False):
         async with self.lock:
+            if probe and self.probes:
+                raise ConnectionError("SSH health channel in use")
             if not probe and self.active >= self.route.channels:
                 raise ConnectionError("SSH channel capacity reached")
             if not self.connection or self.connection.is_closed():
@@ -116,18 +119,24 @@ class Pool:
                 if self.on_disconnect:
                     self.watcher = asyncio.create_task(self.watch(self.connection))
                 self.established += 1
-            self.active += 1
+            if probe:
+                self.probes += 1
+            else:
+                self.active += 1
             self.idle.clear()
             conn = self.connection
         try:
             return await conn.open_connection(addr.host, addr.port, encoding=None)
         except BaseException:
-            self.release()
+            self.release(probe=probe)
             raise
 
-    def release(self):
-        self.active -= 1
-        if not self.active:
+    def release(self, *, probe=False):
+        if probe:
+            self.probes -= 1
+        else:
+            self.active -= 1
+        if not self.active and not self.probes:
             self.idle.set()
 
     async def stop(self):

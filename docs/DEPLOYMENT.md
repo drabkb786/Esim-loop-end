@@ -13,7 +13,7 @@ Build a wheel on a trusted build machine. Use a clean output directory. Record t
 ~~~sh
 python3 -m venv .build
 .build/bin/python -m pip wheel . --no-deps -w dist
-wheel=dist/esim_loop_end-0.4.0a1-py3-none-any.whl
+wheel=dist/esim_loop_end-0.5.0rc1-py3-none-any.whl
 digest=$(sha256sum "$wheel" | cut -d ' ' -f1)
 python3 deploy/install.py install --wheel "$wheel" --sha256 "$digest" --dry-run
 sudo /usr/bin/python3 deploy/install.py install --wheel "$wheel" --sha256 "$digest" --panel --start

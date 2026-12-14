@@ -86,8 +86,8 @@ class Engine:
         self.clients = {}
         self.endpoints = {}
         self.paused = set()
-        self.bound = frozenset(l.bind for l in settings.listeners).union(reserved)
-        self.stats = {l.name: Stats() for l in settings.listeners}
+        self.bound = frozenset(configured.bind for configured in settings.listeners).union(reserved)
+        self.stats = {configured.name: Stats() for configured in settings.listeners}
         self.tasks = set()
         self.servers = []
         self.hubs = []
@@ -247,13 +247,13 @@ class Engine:
                 group.paused = True
                 group.network_changed(group.online)
             if listener.route and not group and not any(
-                l.route == listener.route and l.name in self.endpoints for l in self.settings.listeners
+                configured.route == listener.route and configured.name in self.endpoints for configured in self.settings.listeners
             ):
                 await self.pools[listener.route].stop()
         self.event(name, "listener started" if enabled else "listener stopped")
 
     async def restart_route(self, name):
-        members = {l.name for l in self.settings.listeners if l.route == name and l.name in self.endpoints}
+        members = {configured.name for configured in self.settings.listeners if configured.route == name and configured.name in self.endpoints}
         if not self.managed or not members:
             raise ValueError("inactive route")
         group = self.supervisors.get(next(iter(members)))

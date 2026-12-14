@@ -14,4 +14,4 @@ This checkout contains an independent engine and tests. It does not bundle the r
 | Playwright 1.62.0 | Browser automation in CI | [Apache-2.0](https://github.com/microsoft/playwright-python/blob/main/LICENSE) |
 | OpenSSH and curl | Independent test programs supplied by the OS | [OpenSSH notices](https://www.openssh.com/license.html), [curl license](https://curl.se/docs/copyright.html) |
 
-The [Phase 1 register](docs/DEPENDENCIES.md) distinguishes technical references from runtime dependencies. Before releasing a bundled build, generate the exact transitive inventory, include all applicable license texts and review the owner's choice of project license.
+The [Phase 1 register](docs/DEPENDENCIES.md) distinguishes technical references from runtime dependencies. The [project license](LICENSE) applies only to original work. Retain the corresponding dependency notices when distributing bundled installations.

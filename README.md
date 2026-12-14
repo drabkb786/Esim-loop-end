@@ -2,7 +2,7 @@
 
 A Python asyncio proxy and tunneling engine for authorized IP connections. It can run on a host connected through an eSIM, a physical SIM, Wi-Fi or Ethernet.
 
-**Phase 4 · 0.4.0a1 · Development build**
+**Phase 5 · 0.5.0rc1 · Release candidate**
 
 Monitor routes, manage connections and apply configuration changes from a local web console. Linux hosts can optionally read a ModemManager device. Profile operations are separate local commands. Live Loop eSIM service, carrier handover, full Windows support and production readiness remain unverified.
 
@@ -100,4 +100,4 @@ See the [recovery test record](docs/PHASE-3.md) for measured timings and limitat
 - [Protocol, mobile and fault test plan](docs/VERIFICATION.md)
 - [Pinned research inventory](docs/research/sources.json)
 
-No reference implementation is vendored. Project licensing remains an owner decision.
+No reference implementation is vendored. The project is proprietary. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

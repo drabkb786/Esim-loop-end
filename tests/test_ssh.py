@@ -37,6 +37,7 @@ class SSHLab(Lab):
         conf.write_text(f"""
 Port {self.ssh}
 ListenAddress 127.0.0.1
+LogLevel ERROR
 HostKey {self.root}/host
 AuthorizedKeysFile {self.root}/authorized_keys
 PidFile {self.root}/test.pid

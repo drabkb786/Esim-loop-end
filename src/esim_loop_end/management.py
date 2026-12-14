@@ -165,7 +165,7 @@ class Manager:
         for item in settings.routes:
             pool = engine.pools[item.name] if engine else None
             connected = bool(pool and pool.connection and not pool.connection.is_closed())
-            active = any(l["enabled"] and l["route"] == item.name for l in listeners)
+            active = any(configured["enabled"] and configured["route"] == item.name for configured in listeners)
             routes.append(dict(name=item.name, mode=item.mode, connected=connected, active=active,
                                channels=pool.active if pool else 0, capacity=item.channels,
                                tls="verified" if connected and item.context else None))
@@ -216,7 +216,7 @@ class Manager:
             elif action == "route":
                 await self.engine.restart_route(key)
             elif action in ("enable", "disable", "rebind"):
-                listener = next((l for l in self.engine.settings.listeners if l.name == key), None)
+                listener = next((configured for configured in self.engine.settings.listeners if configured.name == key), None)
                 if not listener:
                     raise ValueError
                 if action != "enable":

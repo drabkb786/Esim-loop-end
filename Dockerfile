@@ -1,6 +1,6 @@
 FROM python:3.12-slim-bookworm AS wheels
 WORKDIR /build
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
 COPY src ./src
 RUN python -m pip wheel --no-cache-dir --wheel-dir /wheels '.[all]'
 

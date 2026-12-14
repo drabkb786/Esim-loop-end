@@ -186,7 +186,9 @@ def route(base, data):
         trusted, _, revoked, *_ = trust.match(alias, "", None)
     except (ValueError, OSError) as exc:
         raise ConfigError("cannot load SSH identity or trust file") from exc
-    keys = tuple(key for key in trusted if key not in revoked)
+    if identity.get_algorithm() == "ssh-dss":
+        raise ConfigError("DSA identities are unsupported")
+    keys = tuple(key for key in trusted if key not in revoked and key.get_algorithm() != "ssh-dss")
     if not keys:
         raise ConfigError("no trusted SSH key for route alias")
     return Route(name(data["name"]), mode, server, name(data["user"]), alias, identity,
@@ -297,10 +299,10 @@ def load(filename: str | Path, *, document=None) -> Settings:
         routes = tuple(route(path.parent, d) for d in data.get("routes", []))
         names = {r.name for r in routes}
         listeners = tuple(listener(path.parent, d, names) for d in data["listeners"])
-        if not listeners or len(names) != len(routes) or len({l.name for l in listeners}) != len(listeners):
+        if not listeners or len(names) != len(routes) or len({configured.name for configured in listeners}) != len(listeners):
             raise ConfigError("listeners required and names must be unique")
-        bound = frozenset(l.bind for l in listeners)
-        if len(bound) != len(listeners) or any(l.allowed & bound for l in listeners):
+        bound = frozenset(configured.bind for configured in listeners)
+        if len(bound) != len(listeners) or any(configured.allowed & bound for configured in listeners):
             raise ConfigError("duplicate bind or self-forwarding policy")
         modes = {r.name: r.mode for r in routes}
         owners = {}

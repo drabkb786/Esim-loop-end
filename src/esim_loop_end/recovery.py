@@ -123,7 +123,7 @@ async def open_target(listener, target, bound, pool=None, *, supervised=False,
             return await pool.open(addr, supervised=supervised, probe=probe)
         kwargs = {}
         if listener.mode == "tls":
-            kwargs.update(ssl=listener.context, server_hostname=target.host)
+            kwargs.update(ssl=listener.context, server_hostname=target.host, ssl_shutdown_timeout=2)
         try:
             stream = await asyncio.open_connection(addr.host, addr.port, **kwargs)
         except OSError as exc:
@@ -269,7 +269,7 @@ class Supervisor:
                     await close(stream[1])
                 finally:
                     if pool:
-                        pool.release()
+                        pool.release(probe=True)
 
     def retire(self, index, *, drain=False):
         pool = self.pool(index)
