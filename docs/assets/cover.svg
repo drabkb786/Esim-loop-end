@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="343" viewBox="0 0 1080 343" role="img" aria-label="Esim Loop End, a multi-protocol proxy for Python">
+<title>Esim Loop End</title>
+<defs>
+  <clipPath id="frame"><rect width="1080" height="343" rx="22"/></clipPath>
+  <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#071529"/><stop offset="1" stop-color="#06101d"/></linearGradient>
+  <linearGradient id="scrim"><stop stop-color="#071529"/><stop offset=".42" stop-color="#071529"/><stop offset=".54" stop-color="#071529" stop-opacity=".86"/><stop offset=".63" stop-color="#071529" stop-opacity="0"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#118098" stop-opacity=".8"/><stop offset=".44" stop-color="#0e5472" stop-opacity=".6"/><stop offset="1" stop-color="#002e49" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="64" height="36" patternUnits="userSpaceOnUse">
+    <path d="M0 0 64 36M64 0 0 36" fill="none" stroke="#47c9ee" stroke-opacity=".15" stroke-width=".9"/>
+    <circle cx="32" cy="18" r="1.1" fill="#70dadb" opacity=".5"/>
+  </pattern>
+  <linearGradient id="metal" x1=".1" y1="0" x2=".94" y2=".96">
+    <stop stop-color="#eafffc"/><stop offset=".25" stop-color="#8cfff0"/><stop offset=".48" stop-color="#39e7d7"/><stop offset=".86" stop-color="#2dbbe3"/><stop offset="1" stop-color="#69f8ff"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#43efec"/><stop offset=".09" stop-color="#157284"/><stop offset=".45" stop-color="#42faff"/><stop offset=".56" stop-color="#118999"/><stop offset=".91" stop-color="#06619c"/><stop offset="1" stop-color="#56ffff"/></linearGradient>
+  <linearGradient id="layer" x1="0" y1="0" x2=".95" y2=".8"><stop stop-color="#17506b"/><stop offset=".49" stop-color="#09243b"/><stop offset="1" stop-color="#0c425b"/></linearGradient>
+  <linearGradient id="pin" x1=".2" y1="0" x2=".84" y2="1"><stop stop-color="#fffddb"/><stop offset=".26" stop-color="#ffd290"/><stop offset=".56" stop-color="#fff3bd"/><stop offset=".95" stop-color="#eda755"/></linearGradient>
+  <path id="die" d="M-124-90Q-124-110-104-110H70L124-56V90Q124 110 104 110H-104Q-124 110-124 90Z" transform="matrix(.72 .41 -.72 .41 0 0)"/>
+  <g id="floor">
+    <use xlink:href="#die" y="9" fill="#05233b" stroke="#158299" stroke-width="2"/>
+    <use xlink:href="#die" fill="url(#layer)" stroke="#39ccde" stroke-width="1.6"/>
+    <use xlink:href="#die" transform="scale(.91)" fill="none" stroke="#42d4e7" opacity=".5" stroke-dasharray="4 7"/>
+  </g>
+  <g id="port">
+    <circle r="8.5" fill="#73fff2" opacity=".15"/><circle r="3.5" fill="#a1fff8"/>
+  </g>
+  <g id="trace">
+    <path d="M-49 59-170 127H-247L-337 178M-69 46-174 105H-260L-338 149M-89 33-185 87H-252L-334 40H-414M-102 17-180 61H-254L-324 22" fill="none" stroke="#46cada" stroke-width="1.4"/>
+    <use xlink:href="#port" x="-247" y="127"/><use xlink:href="#port" x="-260" y="105"/>
+    <use xlink:href="#port" x="-252" y="87"/><use xlink:href="#port" x="-324" y="22"/>
+  </g>
+  <style>@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 3.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.48}50%{opacity:1}}}</style>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1080" height="343" fill="url(#bg)"/>
+<g transform="translate(845 152)">
+<circle r="440" fill="url(#aura)"/><circle r="393" fill="url(#grid)"/>
+<g class="pulse"><use xlink:href="#trace"/><use xlink:href="#trace" transform="rotate(180)"/>
+<use xlink:href="#trace" transform="scale(-1 1)"/><use xlink:href="#trace" transform="scale(1 -1)"/></g>
+<use xlink:href="#floor" y="66"/>
+<use xlink:href="#floor" y="29"/>
+<use xlink:href="#die" y="-1" fill="url(#edge)" stroke="#a7ffff" stroke-width="2"/>
+<use xlink:href="#die" y="-8" fill="url(#edge)"/>
+<use xlink:href="#die" y="-15" fill="url(#metal)" stroke="#bcfffa" stroke-width="2"/>
+<g transform="translate(0 -15) matrix(.72 .41 -.72 .41 0 0)">
+  <path d="M-111-84Q-111-97-98-97H64L111-50V84Q111 97 98 97H-98Q-111 97-111 84Z" fill="none" stroke="#0b6d81" stroke-width="1.3" opacity=".64"/>
+  <g transform="translate(-32 15) scale(.92)" stroke="#083e53" stroke-width="4" stroke-linejoin="round">
+    <rect x="-62" y="-59" width="124" height="118" rx="16" fill="url(#pin)"/>
+    <path d="M-62-20H-24L-14-30H14L24-20H62M-62 20H-24L-14 30H14L24 20H62M-24-20V20M24-20V20M0-59V-30M0 30V59" fill="none"/>
+  </g>
+  <g transform="translate(30 -78) scale(.84)" fill="#073c54"><rect y="27" width="9" height="12" rx="2"/><rect x="15" y="18" width="9" height="21" rx="2"/><rect x="30" y="9" width="9" height="30" rx="2"/><rect x="45" width="9" height="39" rx="2"/></g>
+  <g stroke="#095377" stroke-width="3" opacity=".85"><path d="M60 51H91M60 60H91M60 69H80"/></g>
+</g>
+</g><rect width="1080" height="343" fill="url(#scrim)"/>
+<g transform="translate(49 43)"><path d="M26 14C10-7-5 3 2 20S25 17 30 10C43-6 58 4 51 20S28 17 23 10" fill="none" stroke="#63f7dc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="119" y="63" font-family="Consolas, Liberation Mono, monospace" font-size="16" fill="#86fff2" font-weight="700" letter-spacing="1.6">PYTHON  /  ASYNCIO</text>
+<text x="47" y="167" font-family="Arial, Helvetica, sans-serif" font-size="77" fill="#f2f9ff" font-weight="700" letter-spacing="-3.2">Esim Loop End</text>
+<text x="49" y="218" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#bdd2e6" font-weight="400" letter-spacing="0">Multi-protocol proxy and tunnel recovery</text>
+<path d="M49 275h13l5-9 8 19 6-11h16" stroke="#5efadb" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="112" y="283" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#76f9dc" font-weight="600" letter-spacing="1.1">SSH  /  TLS  /  HTTP  /  SOCKS</text>
+</g><rect x="1" y="1" width="1078" height="341" rx="21" stroke="#214260" fill="none" stroke-width="2"/></svg>

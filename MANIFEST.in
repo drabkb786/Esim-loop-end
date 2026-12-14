@@ -2,6 +2,7 @@ include LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md README.md
 include Dockerfile .dockerignore compose.yaml requirements.txt
 recursive-include examples *.toml
 recursive-include docs *.md *.json
+include docs/assets/*.svg
 recursive-include deploy *.py *.service *.sh
 recursive-include tests *.py
 global-exclude *.key *.pem *.pyc *.lock *.log
