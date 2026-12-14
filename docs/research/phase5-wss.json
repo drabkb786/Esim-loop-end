@@ -1,0 +1,235 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "seconds": 299.59,
+  "source_sha256": "0db740b40a00df78999cb6da78529b1d7773465e705cc5716e182b7b77479dd0",
+  "samples": [
+    {
+      "cycle": 1,
+      "client": {
+        "rss": 44306432,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 25546752,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 50,
+      "client": {
+        "rss": 49897472,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 29319168,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 100,
+      "client": {
+        "rss": 52084736,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 31559680,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 150,
+      "client": {
+        "rss": 52736000,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 31588352,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 200,
+      "client": {
+        "rss": 54906880,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 31600640,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 250,
+      "client": {
+        "rss": 56537088,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33189888,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 300,
+      "client": {
+        "rss": 59072512,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33189888,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 350,
+      "client": {
+        "rss": 59940864,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33193984,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 400,
+      "client": {
+        "rss": 61886464,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33226752,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 450,
+      "client": {
+        "rss": 63070208,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33230848,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 500,
+      "client": {
+        "rss": 63913984,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32653312,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 550,
+      "client": {
+        "rss": 64479232,
+        "descriptors": 21,
+        "tasks": 13
+      },
+      "gateway_rss": 32653312,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 600,
+      "client": {
+        "rss": 65605632,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32657408,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 650,
+      "client": {
+        "rss": 66510848,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32673792,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 700,
+      "client": {
+        "rss": 66514944,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32673792,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 750,
+      "client": {
+        "rss": 66531328,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32673792,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 800,
+      "client": {
+        "rss": 66535424,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32808960,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 850,
+      "client": {
+        "rss": 66535424,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 32817152,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 900,
+      "client": {
+        "rss": 66539520,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33345536,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 950,
+      "client": {
+        "rss": 66539520,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 33869824,
+      "gateway_fds": 10
+    },
+    {
+      "cycle": 1000,
+      "client": {
+        "rss": 66543616,
+        "descriptors": 20,
+        "tasks": 11
+      },
+      "gateway_rss": 34398208,
+      "gateway_fds": 10
+    }
+  ],
+  "recovery": {
+    "p50_ms": 270.775,
+    "p95_ms": 339.773,
+    "max_ms": 484.712,
+    "passed": 1000,
+    "failed": 0,
+    "before": {
+      "rss": 43978752,
+      "descriptors": 20,
+      "tasks": 11
+    },
+    "after": {
+      "rss": 66543616,
+      "descriptors": 20,
+      "tasks": 11
+    }
+  }
+}

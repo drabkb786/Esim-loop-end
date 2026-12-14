@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Research](PHASE-1.md) · [Architecture](ARCHITECTURE.md) · [Verification cases](VERIFICATION.md)
 
-**Current milestone · Phase 4 implemented with hardware validation pending.** See [the test record](PHASE-4.md) for measured scope and open coverage. Phase 5 remains ahead. Task IDs connect implementation decisions to observable results. No version, publication date or performance result is promised.
+**Current milestone · Phase 5 release candidate.** The [verification report](PHASE-5.md) records tests and open work before stable promotion.
 
 | Phase | Deliverable | Completion evidence | State |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | 2 · Engine | Usable local proxy, forwards, verified transports and gateway | [Local evidence for P1–P12 and O1](PHASE-2.md) | Alpha implemented, further coverage pending |
 | 3 · Recovery | Supervised routes, health monitoring, failover and process recovery | [Measured local faults and R1–R6 coverage](PHASE-3.md) | Alpha implemented, device and deployment validation pending |
 | 4 · Management and deployment | Web UI, diagnostics, device adapters and packages | [O2–O4 coverage and device limits](PHASE-4.md) | Alpha, physical devices unverified |
-| 5 · Release | Audited source, install guide, verified binaries or packages and release notes | Repeatable clean installs, security reports, soak results and signed-off support matrix | Planned |
+| 5 · Release | Audited source, install guide, verified binaries or packages and release notes | [Clean install, security and endurance checks](PHASE-5.md) | 0.5.0rc1, field tests and long soak pending |
 
 ## Phase 1 · Research and source analysis
 
@@ -97,7 +97,7 @@ Build one tested data path at a time. Each change should include failure tests, 
 
 | Decision | Working assumption | When it must be resolved |
 |---|---|---|
-| Project license | No license selected or third-party implementation imported during research. | Before licensing or redistributing code. |
+| Project license | The owner selected [all rights reserved](../LICENSE). Upstream packages retain their own licenses. | Resolved on 14 December 2026. |
 | Provider and hardware | Loop is a candidate name. No specific subscription, device, entitlement or radio generation has been verified. | Before M2–M5 and any compatibility claim. |
 | Gateway availability | Local fixtures first, later an authorized server with independently verified TLS and SSH identities. | Before external interoperability and failover tests. |
 | Performance budget | The proposed lab thresholds are adjustable after a measured baseline. | Before making speed, memory or scale claims. |

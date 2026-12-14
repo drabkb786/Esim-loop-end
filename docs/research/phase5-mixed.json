@@ -1,0 +1,108 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "source_sha256": "0db740b40a00df78999cb6da78529b1d7773465e705cc5716e182b7b77479dd0",
+  "requested_seconds": 180,
+  "elapsed_seconds": 181.56,
+  "cpu_seconds": 4.637,
+  "rounds": 118,
+  "sessions": 357,
+  "bytes_each_direction": 11599872,
+  "tls_drain_expired": 118,
+  "before": {
+    "rss": 38256640,
+    "descriptors": 11,
+    "tasks": 1
+  },
+  "samples": [
+    {
+      "seconds": 1.04,
+      "rounds": 1,
+      "rss": 42147840,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 16.28,
+      "rounds": 11,
+      "rss": 42319872,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 31.57,
+      "rounds": 21,
+      "rss": 42377216,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 46.87,
+      "rounds": 31,
+      "rss": 42385408,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 62.18,
+      "rounds": 41,
+      "rss": 42401792,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 77.45,
+      "rounds": 51,
+      "rss": 42401792,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 92.73,
+      "rounds": 61,
+      "rss": 42401792,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 108.06,
+      "rounds": 71,
+      "rss": 42414080,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 123.27,
+      "rounds": 81,
+      "rss": 42414080,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 138.53,
+      "rounds": 91,
+      "rss": 42418176,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 153.81,
+      "rounds": 101,
+      "rss": 42418176,
+      "descriptors": 27,
+      "tasks": 13
+    },
+    {
+      "seconds": 169.03,
+      "rounds": 111,
+      "rss": 42487808,
+      "descriptors": 27,
+      "tasks": 13
+    }
+  ],
+  "after": {
+    "rss": 42496000,
+    "descriptors": 11,
+    "tasks": 1
+  }
+}

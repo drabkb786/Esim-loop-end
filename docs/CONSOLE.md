@@ -1,6 +1,6 @@
 # Local management console
 
-[Overview](../README.md) · [Deployment](DEPLOYMENT.md) · [Recovery](RECOVERY.md) · [Validation](PHASE-4.md)
+[Overview](../README.md) · [Deployment](DEPLOYMENT.md) · [Recovery](RECOVERY.md) · [Validation](PHASE-5.md)
 
 The console is optional. It serves a local page and the data engine in the same process. Start it with a dedicated configuration, an operator key and, if needed, a separate read-only viewer key. Stop any other owner of that configuration first.
 
@@ -9,7 +9,9 @@ The console is optional. It serves a local page and the data engine in the same 
 Use an activated Python 3.11+ virtual environment in the checkout. The following creates a private working copy on first use. The sample forwards to an HTTP service you control on local port 18000. See the [local forwarding exercise](../README.md#start-a-local-forward).
 
 ~~~sh
-python -m pip install '.[all]'
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+python -m pip install --no-deps '.[all]'
+python -m pip check
 umask 077
 mkdir -p local
 test -e local/config.toml || cp examples/local.toml local/config.toml

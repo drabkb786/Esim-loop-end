@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Delivery plan](ROADMAP.md)
 
-**Phase 4 update.** See the [console and deployment record](PHASE-4.md) for operator, hardware simulation and packaging coverage. See [core tests](PHASE-2.md) for executed portions of P1–P12 and O1 and [recovery trials](PHASE-3.md) for R1–R6 coverage and limits. The cases below describe the full intended coverage. No Loop account, modem, profile, mobile network, third-party server or live tunnel was used in Phase 1. GitHub source retrieval and document checks cannot demonstrate protocol compatibility.
+**Phase 5 update.** The [candidate report](PHASE-5.md) includes the executed tests, benchmarks and remaining field checks. See the [console and deployment record](PHASE-4.md) for operator, hardware simulation and packaging coverage. See [core tests](PHASE-2.md) for executed portions of P1–P12 and O1 and [recovery trials](PHASE-3.md) for R1–R6 coverage and limits. The cases below describe the full intended coverage. No Loop account, modem, profile, mobile network, third-party server or live tunnel was used in Phase 1. GitHub source retrieval and document checks cannot demonstrate protocol compatibility.
 
 ## Loop eSIM investigation
 

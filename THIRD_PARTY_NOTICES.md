@@ -14,4 +14,6 @@ This checkout contains an independent engine and tests. It does not bundle the r
 | Playwright 1.62.0 | Browser automation in CI | [Apache-2.0](https://github.com/microsoft/playwright-python/blob/main/LICENSE) |
 | OpenSSH and curl | Independent test programs supplied by the OS | [OpenSSH notices](https://www.openssh.com/license.html), [curl license](https://curl.se/docs/copyright.html) |
 
+The [runtime lock](requirements.txt) also includes aiohappyeyeballs, aiosignal, attrs, cffi, frozenlist, idna, multidict, propcache, pycparser, typing-extensions and yarl. The candidate wheel and source archive contain no copies of these packages. Installations retain the metadata and notices supplied by the package publishers. The separate CycloneDX inventory records the exact runtime versions.
+
 The [Phase 1 register](docs/DEPENDENCIES.md) distinguishes technical references from runtime dependencies. The [project license](LICENSE) applies only to original work. Retain the corresponding dependency notices when distributing bundled installations.

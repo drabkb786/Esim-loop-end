@@ -1,0 +1,338 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "cases": {
+    "direct": [
+      {
+        "clients": 1,
+        "cpu_ms": 0.8,
+        "mib_s": 628.15,
+        "median_ms": 0.14400000000000002,
+        "p95_ms": 0.234,
+        "before": {
+          "rss": 36659200,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 36691968,
+          "descriptors": 12,
+          "tasks": 2
+        },
+        "loaded": {
+          "rss": 36917248,
+          "descriptors": 12,
+          "tasks": 2
+        },
+        "drained": {
+          "rss": 36917248,
+          "descriptors": 10,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 32,
+        "cpu_ms": 45.02,
+        "mib_s": 333.58,
+        "median_ms": 6.609,
+        "p95_ms": 15.243,
+        "before": {
+          "rss": 36917248,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 37224448,
+          "descriptors": 74,
+          "tasks": 33
+        },
+        "loaded": {
+          "rss": 41082880,
+          "descriptors": 74,
+          "tasks": 33
+        },
+        "drained": {
+          "rss": 41095168,
+          "descriptors": 10,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 128,
+        "cpu_ms": 220.81,
+        "mib_s": 289.69,
+        "median_ms": 36.206,
+        "p95_ms": 67.264,
+        "before": {
+          "rss": 39907328,
+          "descriptors": 10,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 40636416,
+          "descriptors": 266,
+          "tasks": 129
+        },
+        "loaded": {
+          "rss": 57503744,
+          "descriptors": 266,
+          "tasks": 129
+        },
+        "drained": {
+          "rss": 57528320,
+          "descriptors": 10,
+          "tasks": 1
+        }
+      }
+    ],
+    "tcp": [
+      {
+        "clients": 1,
+        "cpu_ms": 1.04,
+        "mib_s": 482.68,
+        "median_ms": 0.20400000000000001,
+        "p95_ms": 0.313,
+        "before": {
+          "rss": 43016192,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 43016192,
+          "descriptors": 16,
+          "tasks": 5
+        },
+        "loaded": {
+          "rss": 43016192,
+          "descriptors": 16,
+          "tasks": 5
+        },
+        "drained": {
+          "rss": 43016192,
+          "descriptors": 12,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 32,
+        "cpu_ms": 53.23,
+        "mib_s": 297.33,
+        "median_ms": 10.644,
+        "p95_ms": 13.314,
+        "before": {
+          "rss": 43016192,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 43032576,
+          "descriptors": 140,
+          "tasks": 129
+        },
+        "loaded": {
+          "rss": 44908544,
+          "descriptors": 140,
+          "tasks": 129
+        },
+        "drained": {
+          "rss": 44912640,
+          "descriptors": 12,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 128,
+        "cpu_ms": 308.07,
+        "mib_s": 204.89,
+        "median_ms": 61.5475,
+        "p95_ms": 104.042,
+        "before": {
+          "rss": 43032576,
+          "descriptors": 12,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 44466176,
+          "descriptors": 524,
+          "tasks": 513
+        },
+        "loaded": {
+          "rss": 67571712,
+          "descriptors": 524,
+          "tasks": 513
+        },
+        "drained": {
+          "rss": 67588096,
+          "descriptors": 12,
+          "tasks": 1
+        }
+      }
+    ],
+    "tls": [
+      {
+        "clients": 1,
+        "cpu_ms": 3.76,
+        "mib_s": 132.87,
+        "median_ms": 0.4075,
+        "p95_ms": 0.569,
+        "before": {
+          "rss": 46034944,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 46977024,
+          "descriptors": 17,
+          "tasks": 5
+        },
+        "loaded": {
+          "rss": 47013888,
+          "descriptors": 17,
+          "tasks": 5
+        },
+        "drained": {
+          "rss": 47022080,
+          "descriptors": 13,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 32,
+        "cpu_ms": 178.8,
+        "mib_s": 89.48,
+        "median_ms": 24.859,
+        "p95_ms": 106.096,
+        "before": {
+          "rss": 47022080,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 62824448,
+          "descriptors": 141,
+          "tasks": 129
+        },
+        "loaded": {
+          "rss": 78299136,
+          "descriptors": 141,
+          "tasks": 129
+        },
+        "drained": {
+          "rss": 78716928,
+          "descriptors": 13,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 128,
+        "cpu_ms": 717.74,
+        "mib_s": 88.96,
+        "median_ms": 134.273,
+        "p95_ms": 281.404,
+        "before": {
+          "rss": 75476992,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 121348096,
+          "descriptors": 525,
+          "tasks": 513
+        },
+        "loaded": {
+          "rss": 179453952,
+          "descriptors": 525,
+          "tasks": 513
+        },
+        "drained": {
+          "rss": 181268480,
+          "descriptors": 13,
+          "tasks": 1
+        }
+      }
+    ],
+    "ssh": [
+      {
+        "clients": 1,
+        "cpu_ms": 5.61,
+        "mib_s": 81.85,
+        "median_ms": 1.3285,
+        "p95_ms": 1.965,
+        "before": {
+          "rss": 121819136,
+          "descriptors": 13,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 122245120,
+          "descriptors": 17,
+          "tasks": 5
+        },
+        "loaded": {
+          "rss": 122249216,
+          "descriptors": 17,
+          "tasks": 5
+        },
+        "drained": {
+          "rss": 122249216,
+          "descriptors": 14,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 32,
+        "cpu_ms": 169.44,
+        "mib_s": 84.5,
+        "median_ms": 39.6165,
+        "p95_ms": 57.259,
+        "before": {
+          "rss": 122249216,
+          "descriptors": 14,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 122253312,
+          "descriptors": 110,
+          "tasks": 129
+        },
+        "loaded": {
+          "rss": 122253312,
+          "descriptors": 110,
+          "tasks": 129
+        },
+        "drained": {
+          "rss": 122253312,
+          "descriptors": 14,
+          "tasks": 1
+        }
+      },
+      {
+        "clients": 128,
+        "cpu_ms": 760.99,
+        "mib_s": 69.95,
+        "median_ms": 150.54700000000003,
+        "p95_ms": 378.537,
+        "before": {
+          "rss": 122253312,
+          "descriptors": 14,
+          "tasks": 1
+        },
+        "active": {
+          "rss": 122261504,
+          "descriptors": 398,
+          "tasks": 513
+        },
+        "loaded": {
+          "rss": 122273792,
+          "descriptors": 398,
+          "tasks": 513
+        },
+        "drained": {
+          "rss": 122273792,
+          "descriptors": 14,
+          "tasks": 1
+        }
+      }
+    ]
+  }
+}

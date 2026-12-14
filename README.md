@@ -6,11 +6,11 @@ A Python asyncio proxy and tunneling engine for authorized IP connections. It ca
 
 Monitor routes, manage connections and apply configuration changes from a local web console. Linux hosts can optionally read a ModemManager device. Profile operations are separate local commands. Live Loop eSIM service, carrier handover, full Windows support and production readiness remain unverified.
 
-[Dashboard](docs/CONSOLE.md) · [Deployment](docs/DEPLOYMENT.md) · [Phase 4 tests](docs/PHASE-4.md) · [Setup](docs/SETUP.md) · [Recovery guide](docs/RECOVERY.md) · [Recovery trials](docs/PHASE-3.md) · [Core tests](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
+[Phase 5 verification](docs/PHASE-5.md) · [Release notes](CHANGELOG.md) · [Dashboard](docs/CONSOLE.md) · [Deployment](docs/DEPLOYMENT.md) · [Phase 4 tests](docs/PHASE-4.md) · [Setup](docs/SETUP.md) · [Recovery guide](docs/RECOVERY.md) · [Recovery trials](docs/PHASE-3.md) · [Core tests](docs/PHASE-2.md) · [Roadmap](docs/ROADMAP.md) · [Source](src/esim_loop_end)
 
 ## Start a local forward
 
-Use Python 3.11 or later. From the repository root on Linux, create an isolated environment and install the core package.
+Use Python 3.11–3.13 for the tested Linux versions. From the repository root on Linux, create an isolated environment and install the core package.
 
 ~~~sh
 python3 -m venv .venv
@@ -40,7 +40,9 @@ Stop both processes with Ctrl+C. The [setup guide](docs/SETUP.md) covers authent
 Stop the previous forward before starting this process. In an activated environment, use a private working copy of the example and enter a random operator key of 24–256 printable ASCII characters from a password manager.
 
 ~~~sh
-python -m pip install '.[all]'
+python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+python -m pip install --no-deps '.[all]'
+python -m pip check
 umask 077
 mkdir -p local
 test -e local/config.toml || cp examples/local.toml local/config.toml
@@ -82,9 +84,13 @@ Local proxy and forwarding listeners require loopback binds. Remote gateway bind
 ## Development and verification
 
 ~~~sh
-python -m pip install '.[all]'
+python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+python -m pip install --no-deps '.[all]'
+python -m pip check
 python -m unittest discover -v
 ~~~
+
+For a verified wheel, follow the [release installation and rollback guide](docs/DEPLOYMENT.md). The full runtime lock targets supported Linux and Windows wheels. Other platforms may need a separately reviewed lock.
 
 The complete suite also needs curl and the OpenSSH server executable on PATH. Tests create ephemeral keys and isolated listeners. Read [the evidence and limitations](docs/PHASE-2.md) before treating any mode as supported in a new environment.
 
@@ -100,4 +106,4 @@ See the [recovery test record](docs/PHASE-3.md) for measured timings and limitat
 - [Protocol, mobile and fault test plan](docs/VERIFICATION.md)
 - [Pinned research inventory](docs/research/sources.json)
 
-No reference implementation is vendored. The project is proprietary. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+No reference implementation is vendored. Copyright © 2026 drabkb786. All rights reserved. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

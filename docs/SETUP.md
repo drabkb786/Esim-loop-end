@@ -14,7 +14,7 @@ The commands below assume an activated virtual environment in a checkout. Use a 
 | `python -m pip install '.[panel]'` | Adds the [local console](CONSOLE.md) to direct forwarding |
 | `python -m pip install '.[all]'` | All transports, including SSH over WS or WSS, and the full Python test dependencies |
 
-The CLI is also available as `python -m esim_loop_end`. Each process uses one TOML file. A small OS-locked file beside it prevents two owners. Its presence after shutdown is normal. The kernel releases ownership on exit.
+These commands install from a development checkout. For a pinned evaluation install, use the [verified release bundle](DEPLOYMENT.md). The CLI is also available as `python -m esim_loop_end`. Each process uses one TOML file. A small OS-locked file beside it prevents two owners. Its presence after shutdown is normal. The kernel releases ownership on exit.
 
 ~~~sh
 esim-loop-end check examples/local.toml
@@ -84,7 +84,7 @@ The wrapped client uses an ephemeral loopback TCP pair to adapt the outer stream
 
 ## Resource settings and diagnostics
 
-`revision` is a positive configuration revision. The [local example](../examples/local.toml) lists the exact defaults for `[limits]`. Time values are in seconds. The client and setup limits are process-wide. `attempts_per_minute` is a sliding aggregate budget for incoming sessions and newly admitted fixed UDP flows. `udp_mappings` bounds simultaneous mappings. `udp_idle` expires each mapping independently. `drain_timeout` bounds the remaining relay direction after EOF and the graceful shutdown window. The engine records accepted, rejected, failed and directional payload counters per listener in `Engine.stats`.
+`revision` is a positive configuration revision. The [local example](../examples/local.toml) lists the exact defaults for `[limits]`. Time values are in seconds. The client and setup limits are process-wide. `attempts_per_minute` is a sliding aggregate budget for incoming sessions and newly admitted fixed UDP flows. `udp_mappings` bounds simultaneous mappings. `udp_idle` expires each mapping independently. An idle SOCKS5 UDP control session closes when its periodic idle check finds no live mappings. Open a fresh association to resume. `drain_timeout` bounds the remaining relay direction after EOF and the graceful shutdown window. The engine records accepted, rejected, failed and directional payload counters per listener in `Engine.stats`. The `drain_expired` counter tracks sessions whose remaining relay direction exceeded the drain window after EOF. This can happen after a successful exchange because TLS cannot forward a TCP half-close. It can also cut short a slow response. Investigate repeated expirations and set the window above the longest response delay you intend to allow.
 
 | Observation | Check |
 |---|---|
