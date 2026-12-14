@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esim Loop End • Local console</title>
+<link rel="stylesheet" href="/panel.css">
+<script defer src="/panel.js"></script>
+</head>
+<body>
+<template id="brand">
+  <span class="mark"><svg width="33" height="33" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M19 5H11a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V19M25 5l10 10M14 20a6 6 0 0 1 10-4l3 3a6 6 0 0 1-8 9l-6-6m10 0-5-5a6 6 0 0 0-8 8"/></svg></span>
+  <strong>Esim Loop End</strong>
+</template>
+<section id="login">
+  <form id="credentials">
+    <div class="brand"></div>
+    <p class="eyebrow">LOCAL MANAGEMENT</p>
+    <h1>Sign in to the console</h1>
+    <p>Use the operator or viewer key for this host.</p>
+    <label for="key">Access key</label><input id="key" type="password" autocomplete="current-password" required maxlength="256" autofocus>
+    <button type="submit" class="primary">Sign in <i data-icon="next"></i></button>
+    <div role="alert" id="error"></div>
+  </form>
+</section>
+<div id="app" hidden>
+  <aside>
+    <div class="brand"></div>
+    <div class="nav-label">WORKSPACE</div><nav></nav>
+    <div class="bottom"><span id="role"></span><button id="logout"><i data-icon="leave"></i> Sign out</button></div>
+  </aside>
+  <main>
+    <header><div><span class="eyebrow">LOCAL CONSOLE</span><h1 id="title">Overview</h1></div><div id="controls"></div></header>
+    <div id="connection" aria-live="polite"></div>
+    <section id="overview">
+      <div id="metrics"></div>
+      <div class="pair">
+        <article><div class="heading"><h2>Traffic</h2><small>Last 2 minutes</small></div><div id="chart"></div></article>
+        <article><h2>Host health</h2><div id="health"></div></article>
+      </div>
+      <article><div class="heading"><h2>Listeners</h2><button data-page="Routes" class="link">Manage <i data-icon="next"></i></button></div><div id="summary"></div></article>
+    </section>
+    <section id="detail"></section>
+    <footer><span id="stamp"></span><span>Esim Loop End · 0.4.0a1</span></footer>
+  </main>
+</div>
+<dialog id="confirm"><h2 id="question"></h2><p id="explain"></p><div class="actions"><button id="cancel">Cancel</button><button class="primary" id="proceed">Confirm</button></div></dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+**
+!README.md
+!pyproject.toml
+!src/
+!src/esim_loop_end/
+!src/esim_loop_end/*.py
+!src/esim_loop_end/static/
+!src/esim_loop_end/static/panel.*
+!src/esim_loop_end/static/index.html
+!examples/
+!examples/local.toml

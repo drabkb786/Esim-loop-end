@@ -79,7 +79,7 @@ async def gateway(engine, listener):
             await ws.close(1013)
             return
         stats = engine.stats[listener.name]
-        engine.tasks.add(asyncio.current_task())
+        engine.track(listener, asyncio.current_task())
         stream = None
         try:
             engine.opening += 1

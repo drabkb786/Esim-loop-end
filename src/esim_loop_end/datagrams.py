@@ -1,5 +1,7 @@
 import asyncio
 import ipaddress
+import secrets
+import time
 
 from .policy import Denied, Endpoint, resolve
 from .socks import pack_address, parse_address, reply
@@ -10,6 +12,8 @@ MAX_DATAGRAM = 65507
 class Mapping(asyncio.DatagramProtocol):
     def __init__(self, owner, key, target):
         self.owner = owner
+        self.uid = secrets.token_hex(6) if owner.engine.managed else None
+        self.started = time.monotonic()
         self.key = key
         self.header = b""
         if owner.controlled:
@@ -49,7 +53,6 @@ class DatagramHub(asyncio.DatagramProtocol):
     def __init__(self, engine, listener, peer=None):
         self.engine = engine
         self.listener = listener
-        self.limits = engine.settings.limits
         self.stats = engine.stats[listener.name]
         self.peer = peer
         self.controlled = peer is not None
@@ -58,6 +61,10 @@ class DatagramHub(asyncio.DatagramProtocol):
         self.transport = None
         self.worker = None
         self.generation = 0
+
+    @property
+    def limits(self):
+        return self.engine.settings.limits
 
     async def start(self):
         bind = self.listener.bind

@@ -1,0 +1,30 @@
+name: esim-loop-end
+x-runtime: &runtime
+  build: .
+  image: esim-loop-end:0.4.0a1
+  user: "10001:10001"
+  network_mode: host
+  read_only: true
+  restart: "on-failure:5"
+  init: true
+  stop_grace_period: 45s
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  tmpfs:
+    - /tmp:size=16m,noexec,nosuid,nodev
+  volumes:
+    - state:/state
+services:
+  engine:
+    <<: *runtime
+    profiles: [engine]
+  panel:
+    <<: *runtime
+    profiles: [panel]
+    command: [panel, /state/config.toml]
+    env_file:
+      - path: .env.panel
+        required: false
+volumes:
+  state:

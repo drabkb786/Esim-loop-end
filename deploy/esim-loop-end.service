@@ -1,0 +1,42 @@
+[Unit]
+Description=Esim Loop End local forwarding service
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=notify
+User=esimloop
+Group=esimloop
+StateDirectory=esim-loop-end
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/esim-loop-end
+EnvironmentFile=/etc/esim-loop-end.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=/opt/esim-loop-end/current/bin/esim-loop-end ${ESIM_MODE} /var/lib/esim-loop-end/config.toml
+WatchdogSec=30s
+Restart=on-failure
+RestartPreventExitStatus=2 3
+RestartSec=4s
+TimeoutStopSec=45s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

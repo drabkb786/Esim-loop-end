@@ -283,10 +283,10 @@ def listener(base, data, routes):
                     password, udp, context, sources, probe, recover, check, backups, targets)
 
 
-def load(filename: str | Path) -> Settings:
+def load(filename: str | Path, *, document=None) -> Settings:
     try:
         path = Path(filename).resolve()
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        data = tomllib.loads(path.read_text(encoding="utf-8") if document is None else document)
         table(data, "revision limits listeners routes recovery")
         recovery = recovery_options(data.get("recovery", {}))
         opts = data.get("limits", {})

@@ -1,6 +1,7 @@
 import asyncio
 import ipaddress
 import logging
+import secrets
 import time
 from collections import deque
 
@@ -76,11 +77,16 @@ class Session:
 
 
 class Engine:
-    def __init__(self, settings):
+    def __init__(self, settings, *, reserved=(), managed=False, on_event=None):
         self.settings = settings
         self.lock = InstanceLock(settings.path)
         self.pools = {r.name: Pool(r, settings.limits) for r in settings.routes}
-        self.bound = frozenset(l.bind for l in settings.listeners)
+        self.managed = managed
+        self.on_event = on_event
+        self.clients = {}
+        self.endpoints = {}
+        self.paused = set()
+        self.bound = frozenset(l.bind for l in settings.listeners).union(reserved)
         self.stats = {l.name: Stats() for l in settings.listeners}
         self.tasks = set()
         self.servers = []
@@ -141,7 +147,7 @@ class Engine:
         now = asyncio.get_running_loop().time()
         while self.attempts and self.attempts[0] <= now - 60:
             self.attempts.popleft()
-        if (not self.running or not peer or len(self.tasks) >= limits.clients
+        if (not self.running or listener.name in self.paused or not peer or len(self.tasks) >= limits.clients
                 or self.opening >= limits.handshakes
                 or len(self.attempts) >= limits.attempts_per_minute
                 or not any(ipaddress.ip_address(peer[0]) in net for net in listener.sources)):
@@ -157,8 +163,111 @@ class Engine:
             return
         self.opening += 1
         task = asyncio.create_task(Session(self, listener, (reader, writer)).run())
+        self.track(listener, task)
+
+    def event(self, name, action):
+        if self.on_event:
+            self.on_event(name, action)
+
+    def track(self, listener, task):
         self.tasks.add(task)
         task.add_done_callback(self.tasks.discard)
+        if self.managed:
+            uid = secrets.token_hex(6)
+            self.clients[uid] = (listener.name, task, time.monotonic())
+            self.event(listener.name, "client connected")
+
+            def forget(_):
+                self.clients.pop(uid, None)
+                self.event(listener.name, "client closed")
+
+            task.add_done_callback(forget)
+
+    async def disconnect(self, names):
+        tasks = [task for name, task, _ in self.clients.values() if name in names]
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def bind(self, listener):
+        if listener.mode == "udp":
+            endpoint = await DatagramHub(self, listener).start()
+            self.hubs.append(endpoint)
+        else:
+            if listener.mode in ("ws_gateway", "wss_gateway"):
+                endpoint = await gateway(self, listener)
+            else:
+                kwargs = {}
+                if listener.mode in ("https", "tls_gateway"):
+                    kwargs.update(ssl=listener.context,
+                                  ssl_handshake_timeout=self.settings.limits.setup_timeout,
+                                  ssl_shutdown_timeout=2)
+                endpoint = await asyncio.start_server(
+                    lambda r, w: self.accept(listener, r, w),
+                    listener.bind.host, listener.bind.port, start_serving=False, **kwargs,
+                )
+            self.servers.append(endpoint)
+        self.endpoints[listener.name] = endpoint
+        return endpoint
+
+    async def set_listener(self, listener, enabled):
+        name = listener.name
+        if not self.managed or not self.running or (name in self.endpoints) == enabled:
+            raise ValueError("invalid listener state")
+        group = self.supervisors.get(name)
+        if enabled:
+            endpoint = await self.bind(listener)
+            try:
+                if listener.mode != "udp":
+                    await endpoint.start_serving()
+            except BaseException:
+                endpoint.close()
+                self.endpoints.pop(name)
+                self.servers.remove(endpoint)
+                await endpoint.wait_closed()
+                raise
+            self.paused.discard(name)
+            if group and group.paused:
+                group.paused = False
+                group.network_changed(group.online)
+        else:
+            self.paused.add(name)
+            endpoint = self.endpoints.pop(name)
+            if listener.mode == "udp":
+                self.hubs.remove(endpoint)
+                await endpoint.stop()
+            else:
+                self.servers.remove(endpoint)
+                endpoint.close()
+                await self.disconnect({name})
+                await endpoint.wait_closed()
+            if group and not any(n in self.endpoints for n, g in self.supervisors.items() if g is group):
+                group.paused = True
+                group.network_changed(group.online)
+            if listener.route and not group and not any(
+                l.route == listener.route and l.name in self.endpoints for l in self.settings.listeners
+            ):
+                await self.pools[listener.route].stop()
+        self.event(name, "listener started" if enabled else "listener stopped")
+
+    async def restart_route(self, name):
+        members = {l.name for l in self.settings.listeners if l.route == name and l.name in self.endpoints}
+        if not self.managed or not members:
+            raise ValueError("inactive route")
+        group = self.supervisors.get(next(iter(members)))
+        if group and group.state == "blocked":
+            raise ValueError("blocked route")
+        self.paused.update(members)
+        try:
+            await self.disconnect(members)
+            if group:
+                group.network_changed(group.online)
+            else:
+                await self.pools[name].stop()
+        finally:
+            self.paused.difference_update(members)
+        self.event(name, "route reset")
 
     async def probe(self, name):
         listener = next((item for item in self.settings.listeners if item.name == name), None)
@@ -178,27 +287,13 @@ class Engine:
                 session.pool.release()
 
     async def start(self):
-        if self.lock.fd is not None:
+        if self.running or self.lock.fd is not None:
             raise RuntimeError("already started")
-        self.lock.acquire()
+        if not self.managed:
+            self.lock.acquire()
         try:
             for listener in self.settings.listeners:
-                if listener.mode in ("ws_gateway", "wss_gateway"):
-                    self.servers.append(await gateway(self, listener))
-                    continue
-                if listener.mode == "udp":
-                    self.hubs.append(await DatagramHub(self, listener).start())
-                    continue
-                kwargs = {}
-                if listener.mode in ("https", "tls_gateway"):
-                    kwargs.update(ssl=listener.context,
-                                  ssl_handshake_timeout=self.settings.limits.setup_timeout,
-                                  ssl_shutdown_timeout=2)
-                server = await asyncio.start_server(
-                    lambda r, w, l=listener: self.accept(l, r, w),
-                    listener.bind.host, listener.bind.port, start_serving=False, **kwargs,
-                )
-                self.servers.append(server)
+                await self.bind(listener)
             for server in self.servers:
                 await server.start_serving()
             self.running = True
@@ -232,6 +327,8 @@ class Engine:
             await asyncio.gather(*(pool.stop() for pool in self.pools.values()))
             await asyncio.gather(*(server.wait_closed() for server in self.servers))
         finally:
+            self.endpoints.clear()
+            self.paused.clear()
             self.servers.clear()
             self.attempts.clear()
             self.lock.release()

@@ -14,3 +14,7 @@ config.toml
 local/
 .coverage
 .pytest_cache/
+*.toml.backups/
+*.toml.watch.lock
+recovery-trials.json
+!docs/research/recovery-trials.json

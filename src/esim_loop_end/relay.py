@@ -2,6 +2,8 @@ import asyncio
 from contextlib import suppress
 from dataclasses import dataclass
 
+BUFFER_SIZE = 32768
+
 
 @dataclass
 class Stats:
@@ -26,7 +28,7 @@ async def relay(client, upstream, stats, limits):
     idle = asyncio.timeout(limits.idle_timeout)
 
     async def pump(reader, writer, outbound):
-        while data := await reader.read(32768):
+        while data := await reader.read(BUFFER_SIZE):
             writer.write(data)
             await writer.drain()
             if outbound:

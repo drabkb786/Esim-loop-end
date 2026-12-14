@@ -156,6 +156,7 @@ class Supervisor:
         self.latency_ms = self.since = None
         self.retry_at = self.primary_at = self.check_at = 0.0
         self.online = True
+        self.paused = False
         self.live = False
         self.reset = False
         self.fault = None
@@ -169,7 +170,7 @@ class Supervisor:
 
     @property
     def ready(self):
-        return self.live and self.online and not self.reset and self.state == "ready"
+        return self.live and self.online and not self.paused and not self.reset and self.state == "ready"
 
     def snapshot(self):
         return {
@@ -185,6 +186,7 @@ class Supervisor:
             return
         self.state, self.reason = state, reason
         self.history.append(Transition(time.time(), state, self.index, reason))
+        self.engine.event(self.listener.name, f"{state} · endpoint {self.index} · {reason}")
         log.info("group=%s state=%s endpoint=%d reason=%s",
                  self.listener.name, state, self.index, reason)
         if state not in ("connecting", "checking"):
@@ -388,8 +390,11 @@ class Supervisor:
             for index in range(len(self.routes)):
                 self.retire(index, drain=True)
             self.retry_at = max(now, self.primary_at) if not self.index else now
-            self.transition("waiting" if not self.online else "connecting", "network-change")
-        if not self.online:
+            if self.paused:
+                self.transition("waiting", "paused")
+            else:
+                self.transition("waiting" if not self.online else "connecting", "network-change")
+        if not self.online or self.paused:
             return 60
         if self.state in ("ready", "degraded"):
             if now >= self.check_at:
