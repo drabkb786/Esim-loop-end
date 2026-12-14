@@ -34,7 +34,11 @@ jobs:
         run: mypy --check-untyped-defs --ignore-missing-imports --show-error-codes src/esim_loop_end
       - name: Review production code
         if: always()
-        run: bandit -r src deploy -ll -f screen
+        run: |
+          report="$RUNNER_TEMP/bandit.json"
+          bandit -r src deploy -f json -o "$report" --exit-zero
+          jq -r '.results[] | [.issue_severity, .test_id, .filename, .line_number, .issue_text] | @tsv' "$report"
+          jq -e '(.errors | length == 0) and all(.results[]; .issue_severity == "LOW")' "$report"
       - name: Scan Git history for secrets
         if: always()
         run: |

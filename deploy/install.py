@@ -46,7 +46,7 @@ def prepare(args):
     if not Path("/usr/share/python-wheels").exists() and not shutil.which("virtualenv"):
         execute("apt-get", "update")
         execute("apt-get", "install", "-y", "python3-venv", "ca-certificates")
-    if subprocess.run(["id", "-u", USER], check=False, stdout=subprocess.DEVNULL,
+    if subprocess.run(["/usr/bin/id", "-u", USER], check=False, stdout=subprocess.DEVNULL,
                       stderr=subprocess.DEVNULL).returncode:
         execute("useradd", "--system", "--user-group", "--no-create-home", "--home-dir", STATE,
                 "--shell", "/usr/sbin/nologin", USER)
@@ -67,12 +67,12 @@ def prepare(args):
             verify(package, args.sha256)
             os.umask(0o022)
             try:
-                execute(sys.executable, "-m", "venv", "--clear", release)
+                execute(sys.executable, "-I", "-m", "venv", "--clear", release)
                 python = release / "bin/python"
-                execute(python, "-m", "pip", "install", "--require-hashes", "--only-binary=:all:",
+                execute(python, "-I", "-m", "pip", "--isolated", "install", "--require-hashes", "--only-binary=:all:",
                         "-r", SOURCE.parent / "requirements.txt")
-                execute(python, "-m", "pip", "install", "--no-index", str(package) + "[all]")
-                execute(python, "-m", "pip", "check")
+                execute(python, "-I", "-m", "pip", "--isolated", "install", "--no-index", str(package) + "[all]")
+                execute(python, "-I", "-m", "pip", "--isolated", "check")
                 (release / "installed").touch()
             finally:
                 os.umask(0o077)
@@ -103,7 +103,7 @@ def activate(release, start):
     owned(release, "check")
     current = BASE / "current"
     previous = current.resolve() if current.is_symlink() else None
-    active = subprocess.run(["systemctl", "is-active", "--quiet", UNIT.name], check=False).returncode == 0
+    active = subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", UNIT.name], check=False).returncode == 0
     system("daemon-reload")
     link("current", release)
     try:
@@ -143,6 +143,7 @@ def main():
         return
     if os.geteuid() or not Path("/run/systemd/system").is_dir():
         raise SystemExit("Run as root on a systemd host")
+    os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin"
     os.umask(0o077)
     with Path("/run/esim-loop-end-installer.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
